@@ -1,45 +1,75 @@
 <link rel="stylesheet" href="style.css">
 
-<div class="shell">
-  <aside class="sidebar">
+<div class="shell" id="app-shell">
+  <aside class="sidebar" id="app-sidebar">
     <div class="logo">
       <div class="logo-mark">
         <div class="logo-icon"><i class="ti ti-scale" aria-hidden="true"></i></div>
-        <div>
-          <div class="logo-text">RTI Expert</div>
-          <div class="logo-sub">AI Analysis System</div>
+        <div class="logo-text-group">
+          <div class="logo-text">RTI Citizen Desk</div>
+          <div class="logo-sub">Civic Rights & Precedents</div>
         </div>
       </div>
+      <button class="sidebar-retract-btn" onclick="toggleSidebar()" title="Retract navigation sidebar (Ctrl+B)" aria-label="Retract sidebar">
+        <i class="ti ti-layout-sidebar-left-collapse"></i>
+      </button>
     </div>
 
     <nav class="nav">
-      <div class="nav-section">Analyse</div>
-      <div class="nav-item active" onclick="switchView('analyze')">
-        <i class="ti ti-file-search" aria-hidden="true"></i> Analyze RTI
+      <div class="nav-section">Citizen Desk</div>
+      <div class="nav-item active" onclick="switchView('analyze')" title="Analyze Application">
+        <i class="ti ti-file-search" aria-hidden="true"></i> <span class="nav-label">Analyze Application</span>
       </div>
-      <div class="nav-item" onclick="switchView('similar')">
-        <i class="ti ti-layers-intersect" aria-hidden="true"></i> Similar Cases
+      <div class="nav-item" onclick="switchView('similar')" title="Precedents Archive (324 Cases)">
+        <i class="ti ti-layers-intersect" aria-hidden="true"></i> <span class="nav-label">Precedents Archive</span>
       </div>
-      <div class="nav-item" onclick="switchView('chat')">
-        <i class="ti ti-messages" aria-hidden="true"></i> Case Chat
+      <div class="nav-item" onclick="switchView('chat')" title="Legal Counsel Chat">
+        <i class="ti ti-messages" aria-hidden="true"></i> <span class="nav-label">Legal Counsel Chat</span>
       </div>
       <div class="nav-section">Workspace</div>
-      <div class="nav-item" onclick="switchView('history')">
-        <i class="ti ti-history" aria-hidden="true"></i> My History
+      <div class="nav-item" onclick="switchView('history')" title="My Filings">
+        <i class="ti ti-history" aria-hidden="true"></i> <span class="nav-label">My Filings</span>
       </div>
-      <div class="nav-item" onclick="switchView('tips')">
-        <i class="ti ti-bulb" aria-hidden="true"></i> RTI Guidelines
+      <div class="nav-item" onclick="switchView('tips')" title="RTI Act Handbook">
+        <i class="ti ti-bulb" aria-hidden="true"></i> <span class="nav-label">RTI Act Handbook</span>
       </div>
     </nav>
 
     <div class="sidebar-footer">
-      <div class="status-pill"><div class="dot"></div> AI Model active</div>
+      <div class="status-pill"><div class="dot"></div> <span>324 Precedents Active</span></div>
     </div>
   </aside>
 
   <div class="main" id="main-area">
     <div class="topbar" id="main-topbar">
-      <span class="topbar-title" id="topbar-title">Analyze RTI Document</span>
+      <div class="topbar-left">
+        <button class="topbar-toggle-btn" id="topbar-toggle-btn" onclick="toggleSidebar()" title="Toggle navigation sidebar (Ctrl+B)" aria-label="Toggle sidebar">
+          <i class="ti ti-layout-sidebar" id="toggle-icon"></i>
+        </button>
+        <span class="topbar-title" id="topbar-title">RTI Application Review & Analysis</span>
+      </div>
+
+      <!-- Quick Nav for when sidebar is retracted -->
+      <div class="topbar-nav" id="topbar-nav">
+        <button class="topbar-nav-item active" data-view="analyze" onclick="switchView('analyze')">
+          <i class="ti ti-file-search"></i> <span>Analyze</span>
+        </button>
+        <button class="topbar-nav-item" data-view="similar" onclick="switchView('similar')">
+          <i class="ti ti-layers-intersect"></i> <span>Precedents (324)</span>
+        </button>
+        <button class="topbar-nav-item" data-view="chat" onclick="switchView('chat')">
+          <i class="ti ti-messages"></i> <span>Counsel Chat</span>
+        </button>
+        <button class="topbar-nav-item" data-view="tips" onclick="switchView('tips')">
+          <i class="ti ti-bulb"></i> <span>Handbook</span>
+        </button>
+      </div>
+
+      <div class="topbar-right">
+        <div class="status-pill topbar-status-pill">
+          <div class="dot"></div> 324 Precedents Active
+        </div>
+      </div>
     </div>
 
     <div class="content" id="main-content">
@@ -48,17 +78,21 @@
       <div class="view active" id="view-analyze">
         <div class="tab-row">
           <div class="tab active" onclick="switchTab('upload')">Upload Document</div>
-          <div class="tab" onclick="switchTab('paste')">Paste Text</div>
-          <div class="tab" onclick="switchTab('results')">Results</div>
+          <div class="tab" onclick="switchTab('paste')">Draft / Paste Query</div>
+          <div class="tab" onclick="switchTab('results')">Statutory Assessment</div>
         </div>
 
         <div id="tab-upload">
           <input type="file" id="file-upload" style="display: none;" accept=".pdf,.txt" onchange="handleFileUpload(event)" />
           <div class="upload-zone" onclick="document.getElementById('file-upload').click()" id="upload-zone-ui">
-            <div class="upload-icon"><i class="ti ti-cloud-upload" aria-hidden="true"></i></div>
-            <div class="upload-title" id="upload-title-text">Drop your RTI document here</div>
-            <div class="upload-sub">or click to browse files</div>
-            <div style="margin-top:16px;color:var(--text-3);font-size:13px;">Supports PDF, TXT (Max 10MB)</div>
+            <div class="upload-icon"><i class="ti ti-folder-check" aria-hidden="true"></i></div>
+            <div class="upload-title" id="upload-title-text">Deposit RTI Application or Reply Document</div>
+            <div class="upload-sub">Drop PDF or OCR text files here, or click to select from your device</div>
+            <div class="format-pills">
+              <span class="format-pill">Official PDF</span>
+              <span class="format-pill">CPIO Reply</span>
+              <span class="format-pill">Text Dossier</span>
+            </div>
           </div>
 
           <div class="divider-row"><div class="divider-line"></div><div class="divider-text">or try a sample</div><div class="divider-line"></div></div>
@@ -72,42 +106,42 @@
 
         <div id="tab-paste" style="display:none;">
           <div class="textarea-card">
-            <div class="textarea-label">Paste your RTI application text</div>
-            <textarea rows="9" id="rti-input" placeholder="Paste your RTI application or query here. Include the full text for best results…"></textarea>
+            <div class="textarea-label">Citizen RTI Query & Information Sought</div>
+            <textarea rows="9" id="rti-input" placeholder="Draft or paste your RTI application questions here. Include point-wise queries for optimal legal assessment…"></textarea>
             <div class="textarea-footer">
               <span class="char-count" id="char-count">0 characters</span>
-              <button class="btn btn-primary" onclick="runAnalysis()"><i class="ti ti-wand" aria-hidden="true"></i> Analyze RTI</button>
+              <button class="btn btn-primary" onclick="runAnalysis()"><i class="ti ti-scale" aria-hidden="true"></i> Assess Statutory Probability</button>
             </div>
           </div>
         </div>
 
         <div id="tab-results" style="display:none;">
           <div class="breadcrumb">
-            <i class="ti ti-file-text" aria-hidden="true"></i> MGNREGS_RTI_2024.pdf
-            <i class="ti ti-chevron-right" aria-hidden="true"></i> Analysis
+            <i class="ti ti-file-text" aria-hidden="true"></i> Application_Dossier_2024.pdf
+            <i class="ti ti-chevron-right" aria-hidden="true"></i> Statutory Review
           </div>
 
           <div class="grid-3">
             <div class="metric-card">
-              <div class="metric-label">PREDICTION</div>
-              <div class="metric-value" id="res-prediction" style="color:var(--color-success-dark);">-</div>
-              <div class="metric-sub">ML model prediction</div>
+              <div class="metric-label">DISCLOSURE VERDICT</div>
+              <div class="metric-value" id="res-prediction" style="color:var(--color-success);">-</div>
+              <div class="metric-sub">Statutory Assessment</div>
             </div>
             <div class="metric-card">
-              <div class="metric-label">CONFIDENCE</div>
+              <div class="metric-label">STATUTORY CONFIDENCE</div>
               <div class="metric-value" id="res-confidence">-%</div>
-              <div class="metric-sub">ML model score</div>
+              <div class="metric-sub">Ground Truth Reliability</div>
             </div>
             <div class="metric-card">
-              <div class="metric-label">SIMILAR CASES</div>
+              <div class="metric-label">PRECEDENTS RETRIEVED</div>
               <div class="metric-value" id="res-similar-count">-</div>
-              <div class="metric-sub">retrieved via RAG</div>
+              <div class="metric-sub">Official Repository Cases</div>
             </div>
           </div>
 
           <!-- Verdict Card -->
           <div class="card">
-            <div class="card-title"><i class="ti ti-chart-pie" aria-hidden="true"></i> Prediction Result</div>
+            <div class="card-title"><i class="ti ti-scale" aria-hidden="true"></i> Statutory Disclosure Assessment</div>
             <div id="verdict-badge" class="verdict-badge accept"><i class="ti ti-check" aria-hidden="true"></i> Pending...</div>
             <div class="verdict-bar">
               <div id="verdict-accept" class="verdict-accept" style="width:50%"></div>
@@ -142,7 +176,7 @@
 
           <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px;">
             <button class="btn btn-primary" onclick="switchTab('results'); document.getElementById('draft-section').scrollIntoView({behavior:'smooth'})"><i class="ti ti-pencil-plus" aria-hidden="true"></i> Generate Improved Draft</button>
-            <button class="btn" onclick="switchView('similar')"><i class="ti ti-layers-intersect" aria-hidden="true"></i> View Similar Cases</button>
+            <button class="btn" onclick="viewSimilarForActiveCase()"><i class="ti ti-layers-intersect" aria-hidden="true"></i> View Similar Cases</button>
             <button class="btn btn-primary" style="flex:2; justify-content:center;" onclick="switchView('chat')"><i class="ti ti-messages" aria-hidden="true"></i> Discuss in Chat</button>
           </div>
 
@@ -150,7 +184,7 @@
           <div class="card" id="draft-section">
             <div class="card-title"><i class="ti ti-sparkles" aria-hidden="true"></i> AI-Improved RTI Draft</div>
             <div class="draft-block" id="res-draft-content">
-              Generating an improved draft using Ollama...
+              Generating an improved draft using AI Advisor...
             </div>
             <div style="margin-top:14px;display:flex;gap:8px;">
               <button class="btn"><i class="ti ti-copy" aria-hidden="true"></i> Copy draft</button>
@@ -160,14 +194,58 @@
         </div>
       </div>
 
-      <!-- SIMILAR CASES VIEW -->
+      <!-- SIMILAR CASES VIEW (DYNAMIC) -->
       <div class="view" id="view-similar">
-        <div class="search-bar">
-          <input type="text" id="similar-search-input" placeholder="Describe your RTI topic to find similar past cases…" value="" onkeydown="if(event.key === 'Enter') searchSimilar()" />
-          <button class="btn btn-primary" onclick="searchSimilar()"><i class="ti ti-search" aria-hidden="true"></i> Search</button>
+        <div class="similar-controls">
+          <!-- Search Row -->
+          <div class="search-bar">
+            <div class="search-input-wrapper">
+              <i class="ti ti-search search-input-icon" aria-hidden="true"></i>
+              <input type="text" id="similar-search-input" placeholder="Search 324 official RTI precedents by topic (e.g. road budget, tiger reserve, recruitment, land)..." value="" oninput="handleSimilarInput(this)" onkeydown="if(event.key === 'Enter') searchSimilar()" />
+              <button id="similar-clear-btn" onclick="clearSimilarSearch()" title="Clear search" class="search-clear-btn" style="display:none;">
+                <i class="ti ti-x"></i>
+              </button>
+            </div>
+            <button class="btn btn-primary" onclick="searchSimilar()"><i class="ti ti-search" aria-hidden="true"></i> Search Precedents</button>
+            <button class="btn" onclick="loadBrowseCases()" title="Reset / View All Archive"><i class="ti ti-refresh" aria-hidden="true"></i> View All (324)</button>
+          </div>
+
+          <!-- Dynamic Filter Bar -->
+          <div class="filter-row">
+            <div class="chip-group" id="similar-filter-chips">
+              <span class="chip active" data-filter="all" onclick="setSimilarFilter('all')">
+                <i class="ti ti-folders"></i> All Cases <span id="chip-all-count" style="opacity:0.8; font-size:11px;">(324)</span>
+              </span>
+              <span class="chip" data-filter="accepted" onclick="setSimilarFilter('accepted')">
+                <i class="ti ti-file-certificate"></i> Official Replies
+              </span>
+              <span class="chip" data-filter="pending" onclick="setSimilarFilter('pending')">
+                <i class="ti ti-file-text"></i> Citizen Applications
+              </span>
+            </div>
+            <div style="font-size:12px; color:var(--color-text-tertiary);" id="similar-status-summary">
+              ChromaDB Semantic Vector Search
+            </div>
+          </div>
+
+          <!-- Quick Topic Suggestions -->
+          <div>
+            <div style="font-size:11.5px; font-weight:600; text-transform:uppercase; letter-spacing:0.05em; color:var(--color-text-tertiary); margin-bottom:6px;">
+              Popular Case Topics
+            </div>
+            <div class="topic-pills">
+              <span class="topic-pill" onclick="quickTopicSearch('Wildlife and Tiger Reserve Conservation fund')"><i class="ti ti-leaf"></i> Wildlife & Tiger Reserve</span>
+              <span class="topic-pill" onclick="quickTopicSearch('Road construction budget expenditure and contractor')"><i class="ti ti-road"></i> Road Works & DPR</span>
+              <span class="topic-pill" onclick="quickTopicSearch('Recruitment exam marks merit list candidate')"><i class="ti ti-school"></i> Recruitment & Marks</span>
+              <span class="topic-pill" onclick="quickTopicSearch('Land survey map revenue records and encroachment')"><i class="ti ti-map-pin"></i> Land & Revenue</span>
+              <span class="topic-pill" onclick="quickTopicSearch('PDS ration card beneficiary list food supply')"><i class="ti ti-user-check"></i> PDS & Ration</span>
+            </div>
+          </div>
         </div>
 
-        <div class="section-head"><div class="section-title" id="similar-count-title">0 similar cases found</div></div>
+        <div class="section-head" style="margin-top:14px;">
+          <div class="section-title" id="similar-count-title">Loading repository cases...</div>
+        </div>
 
         <div id="similar-cases-list">
           <!-- Cases will be dynamically injected here -->
@@ -186,95 +264,512 @@
         </div>
       </div>
 
-      <!-- TIPS VIEW -->
+      <!-- RTI CITIZEN ACTION HANDBOOK & PLAYBOOK VIEW -->
       <div class="view" id="view-tips">
-        <div class="card" style="margin-bottom:20px;">
-          <div class="card-title"><i class="ti ti-certificate" aria-hidden="true"></i> Key RTI Act provisions to know</div>
-          <div class="insight-item">
-            <div class="insight-num" style="background:var(--color-success-light);color:var(--color-success-dark);">§3</div>
-            <div class="insight-text"><strong>Right to information</strong> — Every citizen has the right to request information from a public authority. The PIO must respond within 30 days (48 hours for life/liberty matters).</div>
+        <!-- Hero Header -->
+        <div class="handbook-hero">
+          <div class="handbook-hero-title">
+            <i class="ti ti-book-2" aria-hidden="true"></i> RTI Citizen Action Handbook & Legal Playbook
           </div>
-          <div class="insight-item">
-            <div class="insight-num" style="background:var(--color-danger-light);color:var(--color-danger-dark);">§8</div>
-            <div class="insight-text"><strong>Exemptions</strong> — Information affecting sovereignty, privacy (personal info), trade secrets, cabinet deliberations, and ongoing investigations may be withheld.</div>
+          <div class="handbook-hero-desc">
+            Empowering citizens with field-tested RTI application templates, Section 8 statutory exemption decoders, mandatory timeline matrices, and step-by-step appeal procedures under the Right to Information Act, 2005. Copy templates directly, inspect them in the Query Analyzer, or debate them with AI Legal Counsel.
           </div>
-          <div class="insight-item">
-            <div class="insight-num" style="background:var(--color-warning-light);color:var(--color-warning-dark);">§19</div>
-            <div class="insight-text"><strong>Appeals</strong> — First appeal lies with the First Appellate Authority within 30 days of rejection. Second appeal goes to the Central/State Information Commission.</div>
+
+          <div class="handbook-controls">
+            <div class="handbook-search-row">
+              <div class="handbook-search-box">
+                <i class="ti ti-search search-icon" aria-hidden="true"></i>
+                <input 
+                  type="text" 
+                  id="handbook-search-input" 
+                  class="handbook-search-input" 
+                  placeholder="Search provisions, templates, exemptions (§8(1)(j)...), timelines, or keywords..."
+                  oninput="filterHandbook(this.value)"
+                  onkeydown="if(event.key==='Escape') clearHandbookSearch()"
+                  autocomplete="off"
+                />
+                <button id="handbook-search-clear" class="handbook-search-clear" onclick="clearHandbookSearch()" title="Clear search">
+                  <i class="ti ti-x" aria-hidden="true"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- Filter Chips / Tabs -->
+            <div class="handbook-tabs" id="handbook-tabs">
+              <button class="handbook-tab-chip active" onclick="setHandbookTab('all')" data-tab="all">
+                <i class="ti ti-layout-grid" aria-hidden="true"></i> All Sections <span class="badge" id="badge-count-all">19</span>
+              </button>
+              <button class="handbook-tab-chip" onclick="setHandbookTab('templates')" data-tab="templates">
+                <i class="ti ti-file-text" aria-hidden="true"></i> Ready Templates <span class="badge">5</span>
+              </button>
+              <button class="handbook-tab-chip" onclick="setHandbookTab('exemptions')" data-tab="exemptions">
+                <i class="ti ti-shield-half" aria-hidden="true"></i> §8 Exemption Decoders <span class="badge">4</span>
+              </button>
+              <button class="handbook-tab-chip" onclick="setHandbookTab('timelines')" data-tab="timelines">
+                <i class="ti ti-clock-hour-4" aria-hidden="true"></i> Timelines & Fees <span class="badge">6</span>
+              </button>
+              <button class="handbook-tab-chip" onclick="setHandbookTab('appeals')" data-tab="appeals">
+                <i class="ti ti-gavel" aria-hidden="true"></i> Appeals & Penalties <span class="badge">3</span>
+              </button>
+              <button class="handbook-tab-chip" onclick="setHandbookTab('tips')" data-tab="tips">
+                <i class="ti ti-bulb" aria-hidden="true"></i> Drafting Rules <span class="badge">6</span>
+              </button>
+            </div>
           </div>
         </div>
 
-        <div class="section-head"><div class="section-title">Tips for stronger RTI applications</div></div>
-        <div class="tips-grid">
-          <div class="tip-item">
-            <div class="tip-icon teal"><i class="ti ti-target" aria-hidden="true"></i></div>
-            <div class="tip-text"><strong>Be specific</strong>Ask for documents, records, or data — not opinions or reasons.</div>
+        <!-- Empty Search Result Notice -->
+        <div id="handbook-empty-state" class="handbook-empty">
+          <i class="ti ti-search-off" aria-hidden="true"></i>
+          <div style="font-family:var(--font-serif); font-size:17px; font-weight:700; color:var(--color-text-primary); margin-bottom:6px;">No handbook entries found</div>
+          <div style="font-size:13px; margin-bottom:14px;">No templates, exemptions, or provisions matched your query.</div>
+          <button class="btn btn-secondary" onclick="clearHandbookSearch()" style="display:inline-flex; align-items:center; gap:6px;">
+            <i class="ti ti-refresh" aria-hidden="true"></i> Clear Search Query
+          </button>
+        </div>
+
+        <!-- SECTION 1: READY APPLICATION TEMPLATES -->
+        <div class="handbook-section" id="section-templates" data-category="templates">
+          <div class="handbook-section-header">
+            <div class="handbook-section-title">
+              <i class="ti ti-file-text" aria-hidden="true"></i> Ready-to-File Application Templates
+            </div>
+            <div class="handbook-section-badge">5 Vetted Applications</div>
           </div>
-          <div class="tip-item">
-            <div class="tip-icon amber"><i class="ti ti-users" aria-hidden="true"></i></div>
-            <div class="tip-text"><strong>Avoid personal names</strong>Request aggregate or anonymized data to bypass Section 8(1)(j).</div>
-          </div>
-          <div class="tip-item">
-            <div class="tip-icon blue"><i class="ti ti-calendar" aria-hidden="true"></i></div>
-            <div class="tip-text"><strong>Narrow the time range</strong>Limit to one financial year or quarter to prevent voluminous-request rejection.</div>
-          </div>
-          <div class="tip-item">
-            <div class="tip-icon red"><i class="ti ti-building-bank" aria-hidden="true"></i></div>
-            <div class="tip-text"><strong>Address the right PIO</strong>Confirm the correct public authority before filing — wrong address causes transfer delays.</div>
-          </div>
-          <div class="tip-item">
-            <div class="tip-icon teal"><i class="ti ti-file-certificate" aria-hidden="true"></i></div>
-            <div class="tip-text"><strong>Ask for certified copies</strong>Phrasing as "certified copies of records" carries more legal weight than "information about".</div>
-          </div>
-          <div class="tip-item">
-            <div class="tip-icon amber"><i class="ti ti-receipt" aria-hidden="true"></i></div>
-            <div class="tip-text"><strong>Attach fee proof</strong>₹10 application fee (IPO/DD/online). BPL applicants are exempt — attach BPL card copy.</div>
+
+          <div class="templates-grid">
+            <!-- Template 1: Road & Civic Infrastructure Quality Audit -->
+            <div class="template-card handbook-item" data-keywords="road infrastructure civil works contractor bitumen test report measurement book quality audit pwd municipal corporation tender warranty defect liability">
+              <div class="template-card-header">
+                <span class="template-category-tag">Public Works & PWD</span>
+                <span style="font-size:11px; color:var(--color-text-tertiary);"><i class="ti ti-certificate"></i> Field-Tested</span>
+              </div>
+              <div class="template-title">Road Construction & Repair Quality Audit</div>
+              <div class="template-desc">Extract certified contractor tenders, bitumen test certificates, measurement book entries, and warranty clauses for local civic works.</div>
+              <div class="template-preview-box" id="tpl-text-road">Under Section 6(1) of RTI Act 2005, please furnish certified copies regarding the construction/repair work executed on [Insert Road / Ward Name]:
+1. Sanctioned work order, technical specifications, and total tender value along with contractor name.
+2. Certified copy of Measurement Book (MB) recordings and quality inspection test reports (cube test / bitumen density test).
+3. The Defect Liability Period (warranty clause) as per contract and penalty provisions for substandard work.</div>
+              <div class="template-actions">
+                <button class="template-btn primary" onclick="copyHandbookTemplate(this, 'tpl-text-road')">
+                  <i class="ti ti-copy" aria-hidden="true"></i> Copy
+                </button>
+                <button class="template-btn" onclick="loadHandbookTemplate('tpl-text-road')">
+                  <i class="ti ti-bolt" aria-hidden="true"></i> Analyze in Checker
+                </button>
+                <button class="template-btn" onclick="askCounselAboutTopic('Road Construction RTI', 'tpl-text-road')">
+                  <i class="ti ti-message-chatbot" aria-hidden="true"></i> Ask Counsel
+                </button>
+              </div>
+            </div>
+
+            <!-- Template 2: PDS Ration / Food Distribution Transparency -->
+            <div class="template-card handbook-item" data-keywords="ration pds food grain bpl public distribution system fair price shop fps biometric dealer stock register">
+              <div class="template-card-header">
+                <span class="template-category-tag">Civil Supplies & PDS</span>
+                <span style="font-size:11px; color:var(--color-text-tertiary);"><i class="ti ti-certificate"></i> Field-Tested</span>
+              </div>
+              <div class="template-title">PDS Fair Price Shop & Food Grain Quota</div>
+              <div class="template-desc">Verify monthly grain allocations, POS machine records, and register of citizens denied food rations due to biometric failures.</div>
+              <div class="template-preview-box" id="tpl-text-pds">Under Section 6(1) of RTI Act 2005, please provide the following details regarding Fair Price Shop (FPS) No. [Insert FPS Number / Area]:
+1. Monthly allocated quota vs. actual distributed quantity of Wheat, Rice, and Sugar for the period [Insert Months/Year].
+2. Certified copy of the monthly stock and sales register submitted by the shop dealer to the Food Inspector.
+3. Total number of ration cardholders denied grain due to POS biometric/Aadhaar verification failures and alternate register entries maintained.</div>
+              <div class="template-actions">
+                <button class="template-btn primary" onclick="copyHandbookTemplate(this, 'tpl-text-pds')">
+                  <i class="ti ti-copy" aria-hidden="true"></i> Copy
+                </button>
+                <button class="template-btn" onclick="loadHandbookTemplate('tpl-text-pds')">
+                  <i class="ti ti-bolt" aria-hidden="true"></i> Analyze in Checker
+                </button>
+                <button class="template-btn" onclick="askCounselAboutTopic('PDS Ration Transparency RTI', 'tpl-text-pds')">
+                  <i class="ti ti-message-chatbot" aria-hidden="true"></i> Ask Counsel
+                </button>
+              </div>
+            </div>
+
+            <!-- Template 3: Examination Answer Sheet & Cut-off Transparency -->
+            <div class="template-card handbook-item" data-keywords="exam answer sheet marks cut off recruitment cbse aditya bandopadhyay evaluated copy answer key">
+              <div class="template-card-header">
+                <span class="template-category-tag">Exams & Recruitment</span>
+                <span style="font-size:11px; color:var(--color-text-tertiary);"><i class="ti ti-certificate"></i> SC Precedent</span>
+              </div>
+              <div class="template-title">Certified Answer Sheet & Recruitment Marks</div>
+              <div class="template-desc">Rely on Supreme Court landmark (CBSE v. Aditya Bandopadhyay) to demand certified photocopies of evaluated answer scripts.</div>
+              <div class="template-preview-box" id="tpl-text-exam">In accordance with the Supreme Court judgment in CBSE v. Aditya Bandopadhyay (2011) 8 SCC 497, please furnish:
+1. Certified photocopy / scanned copy of my evaluated answer script for [Exam Name, Roll No: XXXXXX, Subject / Paper: YYYYYY].
+2. Question-wise marks awarded and model answer key used for evaluation.
+3. Category-wise cut-off marks announced for final selection and normalized raw scores of selected candidates in [Category].</div>
+              <div class="template-actions">
+                <button class="template-btn primary" onclick="copyHandbookTemplate(this, 'tpl-text-exam')">
+                  <i class="ti ti-copy" aria-hidden="true"></i> Copy
+                </button>
+                <button class="template-btn" onclick="loadHandbookTemplate('tpl-text-exam')">
+                  <i class="ti ti-bolt" aria-hidden="true"></i> Analyze in Checker
+                </button>
+                <button class="template-btn" onclick="askCounselAboutTopic('Exam Answer Sheet RTI', 'tpl-text-exam')">
+                  <i class="ti ti-message-chatbot" aria-hidden="true"></i> Ask Counsel
+                </button>
+              </div>
+            </div>
+
+            <!-- Template 4: Government Land Demarcation & Illegal Encroachment -->
+            <div class="template-card handbook-item" data-keywords="land encroachment revenue survey field measurement book fmb khasra patwari demarcation tehsildar illegal occupation">
+              <div class="template-card-header">
+                <span class="template-category-tag">Revenue & Land Records</span>
+                <span style="font-size:11px; color:var(--color-text-tertiary);"><i class="ti ti-certificate"></i> Field-Tested</span>
+              </div>
+              <div class="template-title">Government Land Demarcation & Encroachment</div>
+              <div class="template-desc">Request revenue survey maps, Field Measurement Book (FMB) sheets, and action taken reports on illegal public land encroachments.</div>
+              <div class="template-preview-box" id="tpl-text-land">Under Section 6(1) of the RTI Act 2005, please furnish certified records regarding Survey / Khasra No. [Insert Survey Number], Village/Town [Insert Name]:
+1. Certified copy of the revenue sketch, Field Measurement Book (FMB), and village demarcation map.
+2. Certified copies of inspection reports conducted by Revenue Inspector / Patwari regarding unauthorized encroachments on public land.
+3. Daily progress and Action Taken Report (ATR) on citizen representation dated [Insert Date] submitted to Tehsildar / Collector.</div>
+              <div class="template-actions">
+                <button class="template-btn primary" onclick="copyHandbookTemplate(this, 'tpl-text-land')">
+                  <i class="ti ti-copy" aria-hidden="true"></i> Copy
+                </button>
+                <button class="template-btn" onclick="loadHandbookTemplate('tpl-text-land')">
+                  <i class="ti ti-bolt" aria-hidden="true"></i> Analyze in Checker
+                </button>
+                <button class="template-btn" onclick="askCounselAboutTopic('Land Encroachment RTI', 'tpl-text-land')">
+                  <i class="ti ti-message-chatbot" aria-hidden="true"></i> Ask Counsel
+                </button>
+              </div>
+            </div>
+
+            <!-- Template 5: Pension / Provident Fund Grievance & Delay Audit -->
+            <div class="template-card handbook-item" data-keywords="pension provident fund epfo delay arrears citizen charter file movement daily progress ccs retirement gratuity">
+              <div class="template-card-header">
+                <span class="template-category-tag">Pension & Service Grievances</span>
+                <span style="font-size:11px; color:var(--color-text-tertiary);"><i class="ti ti-certificate"></i> High Impact</span>
+              </div>
+              <div class="template-title">Pension & Gratuity Delay Audit</div>
+              <div class="template-desc">Obtain the daily file movement trail and identify officers who delayed pension disbursement beyond the Citizen Charter limit.</div>
+              <div class="template-preview-box" id="tpl-text-pension">Under Section 6(1) of RTI Act 2005, please furnish information regarding the delay in sanction of pension/gratuity for PPO No. [Insert PPO / Employee ID]:
+1. Day-to-day file movement register showing dates on which my pension file was received and processed by each section/officer.
+2. Names and designations of officials who held the file beyond the stipulated Citizen Charter timeframe.
+3. Calculation sheet of interest payable on delayed gratuity/pension under Rule 68 of Central Civil Services (Pension) Rules.</div>
+              <div class="template-actions">
+                <button class="template-btn primary" onclick="copyHandbookTemplate(this, 'tpl-text-pension')">
+                  <i class="ti ti-copy" aria-hidden="true"></i> Copy
+                </button>
+                <button class="template-btn" onclick="loadHandbookTemplate('tpl-text-pension')">
+                  <i class="ti ti-bolt" aria-hidden="true"></i> Analyze in Checker
+                </button>
+                <button class="template-btn" onclick="askCounselAboutTopic('Pension Delay Audit RTI', 'tpl-text-pension')">
+                  <i class="ti ti-message-chatbot" aria-hidden="true"></i> Ask Counsel
+                </button>
+              </div>
+            </div>
           </div>
         </div>
+
+        <!-- SECTION 2: SECTION 8 EXEMPTION DECODERS & ANTIDOTES -->
+        <div class="handbook-section" id="section-exemptions" data-category="exemptions">
+          <div class="handbook-section-header">
+            <div class="handbook-section-title">
+              <i class="ti ti-shield-half" aria-hidden="true"></i> Section 8 Exemption Decoders & Citizen Antidotes
+            </div>
+            <div class="handbook-section-badge">How to Overcome PIO Denials</div>
+          </div>
+
+          <div class="exemptions-grid">
+            <!-- §8(1)(j) - Personal Information -->
+            <div class="exemption-card handbook-item" data-keywords="8(1)(j) personal information privacy public interest salary appointment certificate attendance third party proviso parliament">
+              <div class="exemption-header">
+                <div>
+                  <span class="exemption-tag">§ 8(1)(j)</span>
+                  <div class="exemption-title">Personal Privacy & Third Party Denial</div>
+                </div>
+                <button class="template-btn" onclick="askCounselAboutTopic('Section 8(1)(j) Counter-Draft', 'How do I legally overcome a PIO denial under Section 8(1)(j) for employee qualification and attendance records?')">
+                  <i class="ti ti-scale"></i> Consult
+                </button>
+              </div>
+              <div class="exemption-denial-box">
+                <div class="exemption-box-label"><i class="ti ti-alert-triangle"></i> Typical PIO Refusal Text</div>
+                <div class="exemption-box-text">"The requested information relates to personal information of a third person, the disclosure of which has no relationship to any public activity or interest."</div>
+              </div>
+              <div class="exemption-antidote-box">
+                <div class="exemption-box-label"><i class="ti ti-shield-check"></i> Citizen Statutory Antidote</div>
+                <div class="exemption-box-text">Invoke the <strong>Proviso to Section 8(1)(j)</strong>: <em>"Provided that the information which cannot be denied to the Parliament or a State Legislature shall not be denied to any person."</em> Attendance sheets, qualification proofs for government appointments, and official remuneration are public records of public expenditure, not private secrets.</div>
+              </div>
+              <div class="exemption-citation">
+                <i class="ti ti-bookmark"></i> Landmark Precedents: Girish Ramchandra Deshpande (2012) &amp; R.K. Jain v. Union of India (2013)
+              </div>
+            </div>
+
+            <!-- §8(1)(h) - Impeding Investigation -->
+            <div class="exemption-card handbook-item" data-keywords="8(1)(h) investigation inquiry chargesheet vigilance police fir department enquiry delay bhagat singh impede">
+              <div class="exemption-header">
+                <div>
+                  <span class="exemption-tag">§ 8(1)(h)</span>
+                  <div class="exemption-title">Impending Investigation or Prosecution</div>
+                </div>
+                <button class="template-btn" onclick="askCounselAboutTopic('Section 8(1)(h) Counter-Draft', 'What is the Delhi High Court Bhagat Singh test to challenge a PIO denial citing pending investigation under Section 8(1)(h)?')">
+                  <i class="ti ti-scale"></i> Consult
+                </button>
+              </div>
+              <div class="exemption-denial-box">
+                <div class="exemption-box-label"><i class="ti ti-alert-triangle"></i> Typical PIO Refusal Text</div>
+                <div class="exemption-box-text">"Denied as an inquiry / vigilance investigation is presently pending in this matter, hence disclosure is prohibited under Section 8(1)(h)."</div>
+              </div>
+              <div class="exemption-antidote-box">
+                <div class="exemption-box-label"><i class="ti ti-shield-check"></i> Citizen Statutory Antidote</div>
+                <div class="exemption-box-text">Mere pendency of an investigation does not grant blanket exemption. The Delhi High Court ruled in <strong>Bhagat Singh v. CIC (2008)</strong> that the PIO must demonstrate concrete reasons and show <em>how disclosure would actually impede or hamper</em> the investigation. Once a chargesheet or preliminary inquiry report is prepared, factual records must be disclosed.</div>
+              </div>
+              <div class="exemption-citation">
+                <i class="ti ti-bookmark"></i> Landmark Precedent: Delhi High Court in Bhagat Singh v. CIC (146 DLT 385)
+              </div>
+            </div>
+
+            <!-- §8(1)(d) - Commercial Confidence -->
+            <div class="exemption-card handbook-item" data-keywords="8(1)(d) commercial confidence trade secrets tender contract bid bill of quantities boq public funds override section 8(2)">
+              <div class="exemption-header">
+                <div>
+                  <span class="exemption-tag">§ 8(1)(d)</span>
+                  <div class="exemption-title">Commercial Confidence & Trade Secrets</div>
+                </div>
+                <button class="template-btn" onclick="askCounselAboutTopic('Section 8(1)(d) Counter-Draft', 'How to defeat commercial confidence exemption under Section 8(1)(d) after a government tender is awarded?')">
+                  <i class="ti ti-scale"></i> Consult
+                </button>
+              </div>
+              <div class="exemption-denial-box">
+                <div class="exemption-box-label"><i class="ti ti-alert-triangle"></i> Typical PIO Refusal Text</div>
+                <div class="exemption-box-text">"The requested tender agreements, rates, and contractor billing contain commercial confidence and intellectual property protected under Section 8(1)(d)."</div>
+              </div>
+              <div class="exemption-antidote-box">
+                <div class="exemption-box-label"><i class="ti ti-shield-check"></i> Citizen Statutory Antidote</div>
+                <div class="exemption-box-text">Once a public contract is awarded and signed, it involves the expenditure of taxpayers' money. The Central Information Commission (CIC) has repeatedly ruled that final contracts, rates, and Bill of Quantities (BOQ) cease to be confidential. Cite <strong>Section 8(2)</strong>: larger public interest warrants full disclosure.</div>
+              </div>
+              <div class="exemption-citation">
+                <i class="ti ti-bookmark"></i> Landmark Precedent: CIC Full Bench in Reliance Telecom &amp; DMRC Tender Disclosure Orders
+              </div>
+            </div>
+
+            <!-- §8(1)(e) - Fiduciary Relationship -->
+            <div class="exemption-card handbook-item" data-keywords="8(1)(e) fiduciary trust bank inspection report rbi jayantilal n mistry lawyer client doctor patient public regulator">
+              <div class="exemption-header">
+                <div>
+                  <span class="exemption-tag">§ 8(1)(e)</span>
+                  <div class="exemption-title">Fiduciary Capacity & Confidential Trust</div>
+                </div>
+                <button class="template-btn" onclick="askCounselAboutTopic('Section 8(1)(e) Counter-Draft', 'Explain Supreme Court Jayantilal Mistry judgment on Section 8(1)(e) fiduciary capacity.')">
+                  <i class="ti ti-scale"></i> Consult
+                </button>
+              </div>
+              <div class="exemption-denial-box">
+                <div class="exemption-box-label"><i class="ti ti-alert-triangle"></i> Typical PIO Refusal Text</div>
+                <div class="exemption-box-text">"The records are available to this public authority in its fiduciary relationship with the subordinate branch/entity, hence exempt under Section 8(1)(e)."</div>
+              </div>
+              <div class="exemption-antidote-box">
+                <div class="exemption-box-label"><i class="ti ti-shield-check"></i> Citizen Statutory Antidote</div>
+                <div class="exemption-box-text">A statutory public regulator or government department performing public oversight does not stand in a private fiduciary relationship with regulated bodies. The Supreme Court in <strong>RBI v. Jayantilal N. Mistry (2015)</strong> ruled that regulatory inspection reports must be disclosed for transparency.</div>
+              </div>
+              <div class="exemption-citation">
+                <i class="ti ti-bookmark"></i> Landmark Precedent: Supreme Court in RBI v. Jayantilal N. Mistry (2015 SCC OnLine SC 1307)
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SECTION 3: STATUTORY TIMELINES & FEE MATRIX -->
+        <div class="handbook-section" id="section-timelines" data-category="timelines">
+          <div class="handbook-section-header">
+            <div class="handbook-section-title">
+              <i class="ti ti-clock-hour-4" aria-hidden="true"></i> Statutory Timelines & Fee Matrix
+            </div>
+            <div class="handbook-section-badge">Mandatory RTI Deadlines</div>
+          </div>
+
+          <div class="timelines-grid">
+            <div class="timeline-card urgent handbook-item" data-keywords="48 hours life liberty emergency medical detention arrest urgent section 7(1)">
+              <div class="timeline-badge urgent"><i class="ti ti-flame"></i> 48 Hours</div>
+              <div class="timeline-title">Life or Liberty of a Person</div>
+              <div class="timeline-desc">Section 7(1) proviso: If information sought concerns a person's life or liberty (e.g. unlawful detention, medical negligence), PIO must respond within 48 hours. Highlight clearly on envelope.</div>
+            </div>
+
+            <div class="timeline-card standard handbook-item" data-keywords="30 days standard general deadline cpio spio response section 7(1)">
+              <div class="timeline-badge standard"><i class="ti ti-calendar"></i> 30 Days</div>
+              <div class="timeline-title">Standard Application Deadline</div>
+              <div class="timeline-desc">Section 7(1): Normal response window when application is directly received by the Public Information Officer (CPIO / SPIO). Non-response is deemed refusal.</div>
+            </div>
+
+            <div class="timeline-card extended handbook-item" data-keywords="35 days assistant pio capio sapio transfer post office section 5(2)">
+              <div class="timeline-badge extended"><i class="ti ti-calendar-plus"></i> 35 Days</div>
+              <div class="timeline-title">Via Assistant PIO (CAPIO)</div>
+              <div class="timeline-desc">Section 5(2): If submitted through an Assistant Public Information Officer (e.g. at post offices or sub-divisional centres), an additional 5 days are allowed.</div>
+            </div>
+
+            <div class="timeline-card extended handbook-item" data-keywords="40 days third party notice representation section 11 hearing">
+              <div class="timeline-badge extended"><i class="ti ti-users"></i> 40 Days</div>
+              <div class="timeline-title">Third Party Consultation</div>
+              <div class="timeline-desc">Section 11: If third-party information is requested, PIO has 5 days to issue notice, third party has 10 days to respond, extending overall decision limit to 40 days.</div>
+            </div>
+
+            <div class="timeline-card standard handbook-item" data-keywords="30 45 days first appeal first appellate authority faa hearing section 19(6)">
+              <div class="timeline-badge standard"><i class="ti ti-gavel"></i> 30–45 Days</div>
+              <div class="timeline-title">First Appeal Adjudication</div>
+              <div class="timeline-desc">Section 19(6): First Appellate Authority (FAA) must decide within 30 days of appeal filing, extendable up to 45 days only with recorded written reasons.</div>
+            </div>
+
+            <div class="timeline-card standard handbook-item" data-keywords="fee 10 rupees bpl below poverty line ipo dd online portal exemption">
+              <div class="timeline-badge standard"><i class="ti ti-currency-rupee"></i> ₹10 Fee</div>
+              <div class="timeline-title">Statutory Fee & BPL Waiver</div>
+              <div class="timeline-desc">Central application fee is ₹10 (IPO / DD / Court Fee Stamp / Online). <strong>Citizens living Below Poverty Line (BPL) are completely exempt</strong> from all fees—attach BPL card copy.</div>
+            </div>
+          </div>
+
+          <!-- Section 7(6) Golden Banner -->
+          <div class="timeline-clause-banner handbook-item" data-keywords="section 7(6) free of charge delayed information no cost penalty mandate">
+            <div class="timeline-clause-icon"><i class="ti ti-gift" aria-hidden="true"></i></div>
+            <div>
+              <div class="timeline-clause-title">The Section 7(6) Golden Rule: Delayed Information is 100% Free</div>
+              <div class="timeline-clause-text">
+                Under <strong>Section 7(6) of the RTI Act 2005</strong>, if the public authority fails to provide the requested information within the statutory 30-day timeline (or 48 hours for life/liberty), <strong>the information must be provided to the applicant completely FREE OF ALL CHARGE</strong>, regardless of photocopying charges, inspection fees, or number of pages!
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SECTION 4: APPEALS & PENALTIES PLAYBOOK -->
+        <div class="handbook-section" id="section-appeals" data-category="appeals">
+          <div class="handbook-section-header">
+            <div class="handbook-section-title">
+              <i class="ti ti-gavel" aria-hidden="true"></i> Appeals &amp; PIO Penalties Playbook
+            </div>
+            <div class="handbook-section-badge">Sections 19 &amp; 20 Enforcement</div>
+          </div>
+
+          <div class="appeals-steps">
+            <!-- Step 1: First Appeal -->
+            <div class="appeal-step-card handbook-item" data-keywords="first appeal section 19(1) faa first appellate authority 30 days rejection deemed refusal">
+              <div class="appeal-step-number">01</div>
+              <div class="appeal-step-title">First Appeal</div>
+              <div class="appeal-step-target">Under Section 19(1) of RTI Act</div>
+              <div class="appeal-step-desc">
+                File with the First Appellate Authority (FAA)—an officer senior in rank to the PIO within the same public authority. Grounds: PIO refusal, exorbitant fee demands, or complete non-response within 30 days.
+              </div>
+              <div class="appeal-step-rule">
+                <i class="ti ti-clock"></i> <strong>Deadline:</strong> Within 30 days from receipt of PIO rejection or date of deemed refusal.
+              </div>
+            </div>
+
+            <!-- Step 2: Second Appeal -->
+            <div class="appeal-step-card handbook-item" data-keywords="second appeal section 19(3) cic sic information commission 90 days legal counsel">
+              <div class="appeal-step-number">02</div>
+              <div class="appeal-step-title">Second Appeal</div>
+              <div class="appeal-step-target">Under Section 19(3) to CIC / SIC</div>
+              <div class="appeal-step-desc">
+                If the First Appellate Authority fails to decide within 45 days or upholds an illegal rejection, approach the independent Central Information Commission (CIC) or State Information Commission (SIC).
+              </div>
+              <div class="appeal-step-rule">
+                <i class="ti ti-clock"></i> <strong>Deadline:</strong> Within 90 days from the date of the FAA order or expiry of 45 days.
+              </div>
+            </div>
+
+            <!-- Step 3: Section 20 Penalty -->
+            <div class="appeal-step-card handbook-item" data-keywords="section 20 penalty 250 per day 25000 salary deduction disciplinary action bad faith">
+              <div class="appeal-step-number">03</div>
+              <div class="appeal-step-title">Section 20 Personal Penalty</div>
+              <div class="appeal-step-target">₹250/day up to ₹25,000 max</div>
+              <div class="appeal-step-desc">
+                The Information Commission has statutory authority to impose a personal penalty of <strong>₹250 per day (up to ₹25,000)</strong> on the PIO, recovered directly from their monthly salary, and recommend disciplinary action for persistent refusal without reasonable cause.
+              </div>
+              <div class="appeal-step-rule">
+                <i class="ti ti-alert-circle"></i> <strong>Key:</strong> Explicitly pray for Section 20 proceedings in your 2nd Appeal petition.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SECTION 5: DRAFTING RULES & GOLDEN PRACTICES -->
+        <div class="handbook-section" id="section-tips" data-category="tips">
+          <div class="handbook-section-header">
+            <div class="handbook-section-title">
+              <i class="ti ti-bulb" aria-hidden="true"></i> Golden Drafting Rules for Guaranteed Compliance
+            </div>
+            <div class="handbook-section-badge">6 Practical Principles</div>
+          </div>
+
+          <div class="tips-grid">
+            <div class="tip-item handbook-item" data-keywords="ask records documents opinions reasons why who what section 2(f)">
+              <div class="tip-icon teal"><i class="ti ti-target" aria-hidden="true"></i></div>
+              <div class="tip-text"><strong>Ask for documents, not opinions</strong>Under Section 2(f), ask for existing records, file notings, memos, and logs. Never ask "Why did you do this?"—PIOs are not obligated to create opinions.</div>
+            </div>
+
+            <div class="tip-item handbook-item" data-keywords="anonymized data privacy personal names avoid third party 8(1)(j)">
+              <div class="tip-icon amber"><i class="ti ti-users" aria-hidden="true"></i></div>
+              <div class="tip-text"><strong>Request aggregate or anonymized data</strong>Avoid requesting personal names, mobile numbers, or private medical details to bypass Section 8(1)(j) rejections.</div>
+            </div>
+
+            <div class="tip-item handbook-item" data-keywords="narrow time range single year quarter voluminous diversion section 7(9)">
+              <div class="tip-icon blue"><i class="ti ti-calendar" aria-hidden="true"></i></div>
+              <div class="tip-text"><strong>Narrow your time range</strong>Limit inquiries to 1 or 2 specific financial years or quarters. Vague 10-year queries trigger Section 7(9) disproportionate diversion denials.</div>
+            </div>
+
+            <div class="tip-item handbook-item" data-keywords="address correct public authority transfer delay section 6(3)">
+              <div class="tip-icon red"><i class="ti ti-building-bank" aria-hidden="true"></i></div>
+              <div class="tip-text"><strong>Direct to the exact Public Authority</strong>Confirm jurisdiction on the official portal. If sent to the wrong department, Section 6(3) transfer introduces up to 5 additional days of delay.</div>
+            </div>
+
+            <div class="tip-item handbook-item" data-keywords="certified copies legal weight court evidence section 2(j)">
+              <div class="tip-icon teal"><i class="ti ti-file-certificate" aria-hidden="true"></i></div>
+              <div class="tip-text"><strong>Always request "certified true copies"</strong>Phrasing queries as "certified copies of records" gives your documents admissibility as secondary evidence in courts under Indian Evidence Act.</div>
+            </div>
+
+            <div class="tip-item handbook-item" data-keywords="attach fee proof bpl waiver court fee postal order online receipt">
+              <div class="tip-icon amber"><i class="ti ti-receipt" aria-hidden="true"></i></div>
+              <div class="tip-text"><strong>Attach fee proof or BPL certificate</strong>Always paste the IPO number, DD details, or online transaction reference. Applications without statutory fee are dismissed at the threshold.</div>
+            </div>
+          </div>
+        </div>
+
       </div>
+
 
     </div>
   </div>
 
   <!-- CHAT VIEW (SPA) -->
-  <div class="view-chat" id="view-chat" style="display: none; height: 100vh; flex: 1; flex-direction: row; background: var(--bg-dark);">
+  <div class="view-chat" id="view-chat" style="display: none;">
     <!-- SIDEBAR: Case Context -->
     <aside class="chat-context-sidebar">
-      <div class="sidebar-header" style="border-bottom: 1px solid var(--chat-border); padding: 14px 24px; display: flex; align-items: center; gap: 12px; background: rgba(13,15,20,0.8); backdrop-filter: blur(12px);">
-        <div class="logo-mark"><i class="ti ti-scale" aria-hidden="true" style="color:white;"></i></div>
+      <div class="chat-sidebar-header">
+        <div class="logo-mark"><i class="ti ti-scale" aria-hidden="true"></i></div>
         <div>
-          <div style="font-weight:700; color:white; font-size:15px;">RTI Expert</div>
-          <div style="color:var(--chat-text-muted); font-size:12px;">Case Chat</div>
+          <div class="chat-sidebar-title">RTI Case Context</div>
+          <div class="chat-sidebar-sub">Legal Reference Data</div>
         </div>
       </div>
 
-      <div class="case-panel" style="padding: 20px;">
-        <div style="font-size:11px; text-transform:uppercase; font-weight:700; color:var(--chat-text-muted); letter-spacing:0.05em; margin-bottom:12px;">Active case</div>
+      <div class="case-panel">
+        <div class="chat-context-heading">Active case</div>
 
         <div class="chat-case-card">
           <div class="chat-case-card-title"><i class="ti ti-file-text" aria-hidden="true"></i> Document</div>
-          <div style="font-size:13px;font-weight:500;margin-bottom:3px;color:white;" id="side-doc-title">Active RTI Request</div>
-          <div style="font-size:11.5px;color:var(--chat-text-muted);" id="side-doc-meta">Pasted Text</div>
+          <div class="chat-case-doc-title" id="side-doc-title">Active RTI Request</div>
+          <div class="chat-case-doc-meta" id="side-doc-meta">Pasted Text</div>
         </div>
 
         <div class="chat-case-card">
           <div class="chat-case-card-title"><i class="ti ti-chart-pie" aria-hidden="true"></i> ML prediction</div>
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-            <div class="verdict-pill accept" id="side-pred-badge" style="background:rgba(22,163,74,0.15); color:#4ade80; padding:4px 10px; border-radius:99px; font-size:12px; font-weight:600;"><i class="ti ti-check" aria-hidden="true"></i> Accepted</div>
-            <div style="font-size:12px; font-weight:600; color:var(--chat-text-muted);" id="side-conf-text">78% conf</div>
+            <div class="verdict-pill accept" id="side-pred-badge"><i class="ti ti-check" aria-hidden="true"></i> Accepted</div>
+            <div style="font-size:12px; font-weight:600; color:var(--color-text-tertiary);" id="side-conf-text">78% conf</div>
           </div>
-          <div style="height:6px; background:rgba(255,255,255,0.05); border-radius:99px; overflow:hidden;"><div style="height:100%; background:#4ade80; border-radius:99px;" id="side-conf-fill"></div></div>
+          <div style="height:6px; background:var(--color-background-tertiary); border-radius:99px; overflow:hidden;"><div style="height:100%; background:var(--color-success); border-radius:99px;" id="side-conf-fill"></div></div>
         </div>
 
         <div class="chat-case-card">
           <div class="chat-case-card-title"><i class="ti ti-text-scan-2" aria-hidden="true"></i> Extracted query</div>
-          <div style="background:rgba(0,0,0,0.2); padding:10px; border-radius:8px; font-size:12px; color:var(--chat-text-muted); line-height:1.5; border:1px solid var(--chat-border);" id="side-query-box">Context about the RTI query.</div>
+          <div class="chat-case-query-box" id="side-query-box">Context about the RTI query.</div>
         </div>
 
         <div class="chat-case-card">
           <div class="chat-case-card-title"><i class="ti ti-alert-triangle" aria-hidden="true"></i> Rejection risks</div>
           <div id="side-insights-box">
-            <div style="display:flex; align-items:flex-start; gap:8px; margin-bottom:8px; font-size:12.5px; color:var(--text-main); line-height:1.4;"><div style="width:6px; height:6px; background:#ef4444; border-radius:50%; flex-shrink:0; margin-top:6px;"></div>Loading insights...</div>
+            <div style="display:flex; align-items:flex-start; gap:8px; margin-bottom:8px; font-size:12.5px; color:var(--color-text-secondary); line-height:1.4;"><div style="width:6px; height:6px; background:var(--color-danger); border-radius:50%; flex-shrink:0; margin-top:6px;"></div>Loading insights...</div>
           </div>
         </div>
       </div>
@@ -284,18 +779,27 @@
     <div class="chat-area">
       <div class="chat-header">
         <div class="chat-header-left">
-          <div class="avatar"><i class="ti ti-robot" aria-hidden="true"></i></div>
+          <button class="topbar-toggle-btn" onclick="toggleSidebar()" title="Toggle navigation sidebar (Ctrl+B)" aria-label="Toggle sidebar">
+            <i class="ti ti-layout-sidebar" id="chat-toggle-icon"></i>
+          </button>
+          <div class="avatar"><i class="ti ti-books" aria-hidden="true"></i></div>
           <div>
-            <div class="chat-title">RTI Advisor</div>
-            <div class="chat-sub">Ask anything about your case</div>
+            <div class="chat-title">RTI Legal Counsel</div>
+            <div class="chat-sub">Statutory guidance grounded in 324 official precedent cases</div>
           </div>
         </div>
-        <div style="display:flex;align-items:center;gap:12px;">
-          <div style="display:flex;align-items:center;gap:7px;font-size:12px;color:var(--text-3);">
-            <div class="status-dot"></div> AI ready
+        <div style="display:flex;align-items:center;gap:10px;">
+          <button class="btn btn-micro" onclick="switchView('similar')" title="Browse 324 official precedent cases">
+            <i class="ti ti-layers-intersect"></i> Precedents
+          </button>
+          <button class="btn btn-micro" onclick="switchView('analyze')" title="Review new RTI application">
+            <i class="ti ti-file-search"></i> Analyze
+          </button>
+          <div style="display:flex;align-items:center;gap:7px;font-size:12px;font-weight:600;color:var(--color-text-secondary); margin-left:4px;">
+            <div class="dot"></div> Assistant Active
           </div>
-          <button onclick="clearChat()" style="background:transparent;border:1px solid var(--chat-border);color:var(--chat-text-muted);padding:6px 14px;border-radius:99px;cursor:pointer;font-size:12px;display:flex;align-items:center;gap:5px;transition:all 0.2s;" onmouseover="this.style.background='rgba(255,255,255,0.08)'" onmouseout="this.style.background='transparent'">
-            <i class="ti ti-refresh" aria-hidden="true"></i> New Chat
+          <button class="btn btn-micro" onclick="clearChat()">
+            <i class="ti ti-refresh" aria-hidden="true"></i> New Session
           </button>
         </div>
       </div>
@@ -325,8 +829,20 @@
 
 <script>
   const views = ['analyze','similar','history','tips','chat'];
-  const topbarTitles = { analyze:'Analyze RTI Document', similar:'Similar Cases (RAG Search)', history:'My Analysis History', tips:'RTI Guidelines & Tips', chat:'Case Chat' };
-  const topbarBadges = { analyze:'Powered by ML + RAG', similar:'Semantic similarity search', history:'Recent analyses', tips:'RTI Act 2005', chat:'AI Assistant' };
+  const topbarTitles = { 
+    analyze: 'RTI Application Review & Analysis', 
+    similar: 'Official Case Precedents (324 Cases)', 
+    history: 'Citizen Filing Dossier', 
+    tips: 'RTI Citizen Action Handbook & Legal Playbook', 
+    chat: 'Citizen Rights & Precedents Counsel' 
+  };
+  const topbarBadges = { 
+    analyze: 'Statutory Assessment', 
+    similar: 'Semantic Case Retrieval', 
+    history: 'Audit Trail', 
+    tips: 'RTI Act 2005 Handbook', 
+    chat: 'Constitutional Rights Advisor' 
+  };
 
   function switchView(v) {
     views.forEach(id => {
@@ -348,6 +864,10 @@
     document.querySelectorAll('.nav-item').forEach((el,i) => {
       if(el.getAttribute('onclick')) el.classList.toggle('active', el.getAttribute('onclick').includes("'"+v+"'"));
     });
+
+    document.querySelectorAll('.topbar-nav-item').forEach(el => {
+      el.classList.toggle('active', el.getAttribute('data-view') === v);
+    });
     
     if (document.getElementById('topbar-title')) {
       document.getElementById('topbar-title').textContent = topbarTitles[v];
@@ -356,7 +876,49 @@
     if (v === 'history') {
       loadHistory();
     }
+    if (v === 'similar') {
+      onEnterSimilarView();
+    }
   }
+
+  // ── RETRACTABLE SIDEBAR SYSTEM ──
+  function toggleSidebar() {
+    const shell = document.getElementById('app-shell');
+    if (!shell) return;
+    const isRetracted = shell.classList.toggle('sidebar-retracted');
+    try {
+      localStorage.setItem('rti_sidebar_retracted', isRetracted ? '1' : '0');
+    } catch(e) {}
+    
+    const icons = [document.getElementById('toggle-icon'), document.getElementById('chat-toggle-icon')];
+    icons.forEach(icon => {
+      if (icon) {
+        icon.className = isRetracted ? 'ti ti-layout-sidebar-left-expand' : 'ti ti-layout-sidebar-left-collapse';
+      }
+    });
+  }
+
+  // Restore sidebar preference on load & attach Ctrl+B shortcut
+  (function initSidebar() {
+    try {
+      const saved = localStorage.getItem('rti_sidebar_retracted');
+      if (saved === '1') {
+        const shell = document.getElementById('app-shell');
+        if (shell) shell.classList.add('sidebar-retracted');
+        const icons = [document.getElementById('toggle-icon'), document.getElementById('chat-toggle-icon')];
+        icons.forEach(icon => {
+          if (icon) icon.className = 'ti ti-layout-sidebar-left-expand';
+        });
+      }
+    } catch(e) {}
+
+    window.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'b') {
+        e.preventDefault();
+        toggleSidebar();
+      }
+    });
+  })();
 
   const tabs = ['upload','paste','results'];
   function switchTab(t) {
@@ -495,7 +1057,7 @@
       localStorage.setItem('active_rti', JSON.stringify(activeData));
       if (typeof loadChatContext === 'function') loadChatContext();
 
-      // Now fetch the slow Ollama generation in the background without blocking the UI
+      // Fetch the AI generation in the background without blocking the UI
       fetch('http://127.0.0.1:5000/api/generate_draft', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -520,14 +1082,14 @@
             </div>
           `).join('');
         } else {
-          document.getElementById('res-insights-container').innerHTML = '<div style="color:var(--text-3); font-size: 13px;">No specific risks generated. (Ollama may be offline)</div>';
+          document.getElementById('res-insights-container').innerHTML = '<div style="color:var(--text-3); font-size: 13px;">No specific risks generated. (AI service may be offline)</div>';
         }
 
         // Update Draft
         if (draftData.improved_draft) {
           document.getElementById('res-draft-content').innerHTML = activeData.draft.split('\n').filter(l => l.trim()).map(l => `<p>${l}</p>`).join('');
         } else {
-          document.getElementById('res-draft-content').textContent = 'Drafting unavailable. (Ollama may be offline)';
+          document.getElementById('res-draft-content').textContent = 'Drafting unavailable. (AI service may be offline)';
         }
       })
       .catch(e => {
@@ -540,47 +1102,393 @@
     }
   }
 
-  async function searchSimilar() {
-    const text = document.getElementById('similar-search-input').value.trim();
-    if (!text) return;
+  // ── DYNAMIC SIMILAR CASES SUITE ──
+  let currentSimilarFilter = 'all';
+  let cachedSimilarCases = [];
 
+  function onEnterSimilarView() {
+    const input = document.getElementById('similar-search-input');
+    const currentVal = input ? input.value.trim() : '';
+
+    // If input is empty, check if user analyzed an RTI in this session
+    if (!currentVal) {
+      let activeQuery = '';
+      try {
+        const active = JSON.parse(localStorage.getItem('active_rti') || '{}');
+        activeQuery = (active.query || '').trim();
+      } catch(e) {}
+
+      if (!activeQuery) {
+        const ta = document.getElementById('rti-input');
+        if (ta && ta.value.trim()) activeQuery = ta.value.trim();
+      }
+
+      if (activeQuery) {
+        if (input) {
+          input.value = activeQuery;
+          const clearBtn = document.getElementById('similar-clear-btn');
+          if (clearBtn) clearBtn.style.display = 'block';
+        }
+        searchSimilar();
+        return;
+      }
+    }
+
+    // If no active query and nothing cached yet, dynamically load archive
+    if (!currentVal && cachedSimilarCases.length === 0) {
+      loadBrowseCases();
+    }
+  }
+
+  function viewSimilarForActiveCase() {
+    let activeQuery = '';
+    try {
+      const active = JSON.parse(localStorage.getItem('active_rti') || '{}');
+      activeQuery = (active.query || '').trim();
+    } catch(e) {}
+
+    if (!activeQuery) {
+      const ta = document.getElementById('rti-input');
+      if (ta && ta.value.trim()) activeQuery = ta.value.trim();
+    }
+
+    switchView('similar');
+    if (activeQuery) {
+      const input = document.getElementById('similar-search-input');
+      if (input) {
+        input.value = activeQuery;
+        const clearBtn = document.getElementById('similar-clear-btn');
+        if (clearBtn) clearBtn.style.display = 'flex';
+      }
+      searchSimilar();
+    }
+  }
+
+  function handleSimilarInput(el) {
+    const clearBtn = document.getElementById('similar-clear-btn');
+    if (clearBtn) clearBtn.style.display = el.value ? 'flex' : 'none';
+  }
+
+  function clearSimilarSearch() {
+    const input = document.getElementById('similar-search-input');
+    if (input) input.value = '';
+    const clearBtn = document.getElementById('similar-clear-btn');
+    if (clearBtn) clearBtn.style.display = 'none';
+    loadBrowseCases();
+  }
+
+  function setSimilarFilter(filterName) {
+    currentSimilarFilter = filterName;
+    document.querySelectorAll('#similar-filter-chips .chip').forEach(c => {
+      c.classList.toggle('active', c.getAttribute('data-filter') === filterName);
+    });
+    searchSimilar();
+  }
+
+  function quickTopicSearch(topicText) {
+    const input = document.getElementById('similar-search-input');
+    if (input) {
+      input.value = topicText;
+      const clearBtn = document.getElementById('similar-clear-btn');
+      if (clearBtn) clearBtn.style.display = 'flex';
+    }
+    searchSimilar();
+  }
+
+  function loadBrowseCases() {
+    const input = document.getElementById('similar-search-input');
+    if (input) input.value = '';
+    const clearBtn = document.getElementById('similar-clear-btn');
+    if (clearBtn) clearBtn.style.display = 'none';
+    searchSimilar('*');
+  }
+
+  async function searchSimilar(customQuery) {
+    const input = document.getElementById('similar-search-input');
+    if (customQuery !== undefined && input) {
+      input.value = (customQuery === '*' ? '' : customQuery);
+    }
+
+    const query = (customQuery !== undefined ? customQuery : (input ? input.value : '')).trim();
     const list = document.getElementById('similar-cases-list');
-    list.innerHTML = '<div style="margin-top: 20px; color: var(--text-3);">Searching cases...</div>';
-    
+    const title = document.getElementById('similar-count-title');
+    const clearBtn = document.getElementById('similar-clear-btn');
+    if (clearBtn && input) clearBtn.style.display = input.value ? 'block' : 'none';
+
+    if (list) {
+      list.innerHTML = `
+        <div style="text-align: center; padding: 48px 24px; color: var(--color-text-secondary);">
+          <i class="ti ti-loader" style="font-size: 32px; animation: spin 1s linear infinite; display: inline-block; margin-bottom: 12px; color: var(--color-primary);"></i>
+          <div style="font-size: 15px; font-weight: 600; color: var(--color-text-primary);">Searching Semantic Database...</div>
+          <div style="font-size: 13px; color: var(--color-text-tertiary); margin-top: 4px;">Matching against ChromaDB vector embeddings across 324 official precedent cases</div>
+        </div>
+      `;
+    }
+
     try {
       const res = await fetch('http://127.0.0.1:5000/api/similar_cases', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ query: text })
+        body: JSON.stringify({
+          query: query || '*',
+          filter: currentSimilarFilter,
+          limit: 15
+        })
       });
+
       const data = await res.json();
       if (data.error) throw new Error(data.error);
 
-      document.getElementById('similar-count-title').textContent = `${data.cases.length} similar cases found`;
-      
-      list.innerHTML = data.cases.map(c => {
-        const isAccept = (c.metadata.decision || '').toLowerCase() === 'accepted';
-        return `
-          <a href="http://127.0.0.1:5000/api/case_pdf/${c.id}" target="_blank" style="text-decoration: none; color: inherit; display: block;">
-            <div class="similar-case" style="cursor: pointer;">
-              <div class="case-head">
-                <div>
-                  <div class="case-id">${c.id} <i class="ti ti-external-link" style="font-size: 12px; margin-left: 4px;"></i></div>
-                  <div class="case-title">${c.query.substring(0, 80)}...</div>
-                </div>
-              </div>
-              <div class="case-excerpt">${c.query}</div>
-              <div style="margin-top:10px;">
-                <span class="tag ${isAccept ? 'tag-info' : 'tag-danger'}">${c.metadata.decision}</span>
+      cachedSimilarCases = data.cases || [];
+      const totalCount = data.total_cases || cachedSimilarCases.length;
+      const countEl = document.getElementById('chip-all-count');
+      if (countEl) countEl.textContent = `(${totalCount})`;
+
+      const isSemantic = Boolean(query && query !== '*');
+      if (title) {
+        if (isSemantic) {
+          title.textContent = `${cachedSimilarCases.length} relevant cases found for "${query.substring(0, 45)}${query.length > 45 ? '...' : ''}"`;
+        } else {
+          title.textContent = `Official Repository Archive (${cachedSimilarCases.length} cases displayed)`;
+        }
+      }
+
+      renderSimilarCases(cachedSimilarCases, isSemantic);
+
+    } catch (e) {
+      if (list) {
+        list.innerHTML = `
+          <div style="padding: 24px; background: var(--color-danger-light); color: var(--color-danger-dark); border-radius: var(--border-radius-md); border: 1px solid var(--color-border-tertiary);">
+            <div style="font-weight: 600; margin-bottom: 4px; display:flex; align-items:center; gap:8px;">
+              <i class="ti ti-alert-circle"></i> Connection / Search Error
+            </div>
+            <div style="font-size: 13.5px; line-height: 1.5;">${e.message}</div>
+            <button class="btn" style="margin-top: 14px;" onclick="loadBrowseCases()">Browse All Available Cases</button>
+          </div>
+        `;
+      }
+    }
+  }
+
+  function renderSimilarCases(cases, isSemantic) {
+    const list = document.getElementById('similar-cases-list');
+    if (!list) return;
+
+    if (!cases || cases.length === 0) {
+      list.innerHTML = `
+        <div class="empty-state">
+          <i class="ti ti-folders-off" style="font-size: 40px; color: var(--color-text-tertiary); margin-bottom: 12px; display: block;"></i>
+          <h3 style="font-size: 16px; margin-bottom: 6px;">No matching RTI cases found</h3>
+          <p style="font-size: 13.5px; color: var(--color-text-secondary); margin-bottom: 16px;">Try adjusting your search terms or select a different filter category.</p>
+          <button class="btn btn-primary" onclick="loadBrowseCases()">Browse All Archive Cases</button>
+        </div>
+      `;
+      return;
+    }
+
+    list.innerHTML = cases.map((c, idx) => {
+      let badgeClass = 'badge-decision-pending';
+      let badgeIcon = 'ti-file-text';
+      let badgeText = c.decision_label || 'Citizen Application';
+
+      const dec = (c.decision || '').toLowerCase();
+      if (dec === 'rejected') {
+        badgeClass = 'badge-decision-rejected';
+        badgeIcon = 'ti-x';
+        badgeText = c.decision_label || 'Statutory Rejection / Exemption';
+      } else if (dec === 'transferred') {
+        badgeClass = 'badge-decision-transferred';
+        badgeIcon = 'ti-arrows-split-2';
+        badgeText = c.decision_label || 'Transferred u/s 6(3)';
+      } else if (dec === 'accepted' || (c.doc_type && c.doc_type.includes('Reply'))) {
+        badgeClass = 'badge-decision-accepted';
+        badgeIcon = 'ti-check';
+        badgeText = c.decision_label || 'Official Reply / Disposed';
+      }
+
+      const matchBadge = (isSemantic && c.similarity_pct)
+        ? `<div class="match-score-pill"><i class="ti ti-chart-pie"></i> ${c.similarity_pct}% Match</div>`
+        : `<div style="font-size: 12px; font-weight:600; color:var(--color-text-tertiary);"><i class="ti ti-calendar"></i> ${c.period || '2019-20'}</div>`;
+
+      const applicantName = c.applicant && c.applicant !== 'Unknown Citizen' ? c.applicant : 'Citizen Applicant';
+      const categoryHtml = c.category
+        ? `<span class="badge-doc-type" style="background:var(--color-primary-light); color:var(--color-primary); border-color:var(--color-primary); font-weight:600;"><i class="ti ti-tag"></i> ${escapeHtml(c.category)}</span>`
+        : '';
+
+      const reasonHtml = c.reason
+        ? `<div style="font-size:12px; color:var(--color-text-secondary); margin-top:8px; display:flex; align-items:flex-start; gap:6px; background:var(--color-background-secondary); padding:8px 12px; border-radius:var(--border-radius-sm); border:1px solid var(--color-border-secondary);">
+             <i class="ti ti-scale" style="color:var(--color-primary); margin-top:2px; flex-shrink:0;"></i>
+             <div><strong style="color:var(--color-text-primary);">Statutory Context:</strong> ${escapeHtml(c.reason)}</div>
+           </div>`
+        : '';
+
+      const pdfUrl = c.pdf_url || `http://127.0.0.1:5000/api/case_pdf/${encodeURIComponent(c.id)}`;
+
+      return `
+        <div class="case-card-interactive" id="case-card-${idx}">
+          <div class="case-top-row">
+            <div>
+              <div class="case-title-text">${escapeHtml(c.title || c.id)}</div>
+              <div style="font-size: 11.5px; font-family: var(--font-mono); color: var(--color-text-tertiary); margin-top: 2px;">
+                <i class="ti ti-file-type-pdf"></i> ${escapeHtml(c.id)}
               </div>
             </div>
-          </a>
-        `;
-      }).join('');
-      
-    } catch (e) {
-      list.innerHTML = '<div style="color:var(--color-danger-dark);">Error: ' + e.message + '</div>';
+            ${matchBadge}
+          </div>
+
+          <div class="case-badges">
+            <span class="${badgeClass}"><i class="ti ${badgeIcon}"></i> ${badgeText}</span>
+            ${categoryHtml}
+            <span class="badge-doc-type"><i class="ti ti-user"></i> ${escapeHtml(applicantName)}</span>
+            <span class="badge-doc-type"><i class="ti ti-calendar-event"></i> ${escapeHtml(c.period || 'Archive')}</span>
+          </div>
+
+          <div class="case-snippet-box">
+            ${escapeHtml(c.snippet || (c.query ? c.query.substring(0, 260) + '...' : 'No preview available.'))}
+          </div>
+
+          ${reasonHtml}
+
+          <div class="case-full-text" id="case-full-${idx}">${escapeHtml(c.query || '')}</div>
+
+          <div class="case-action-bar">
+            <div class="case-actions-left">
+              <a href="${pdfUrl}" target="_blank" class="btn-micro btn-pdf">
+                <i class="ti ti-file-download"></i> View Original PDF
+              </a>
+              <button class="btn-micro btn-chat" onclick="discussCaseInChat(${idx})">
+                <i class="ti ti-messages"></i> Discuss in Chat
+              </button>
+              <button class="btn-micro" onclick="toggleCaseFullText(${idx}, this)">
+                <i class="ti ti-arrows-maximize"></i> Read Full Text
+              </button>
+            </div>
+            <div style="display:flex; gap:6px;">
+              <button class="btn-micro" onclick="copyCaseText(${idx})" title="Copy case text">
+                <i class="ti ti-copy"></i> Copy Text
+              </button>
+              <button class="btn-micro" onclick="useCaseAsDraft(${idx})" title="Load into RTI analysis input">
+                <i class="ti ti-pencil"></i> Use Query
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  function discussCaseInChat(idx) {
+    const c = cachedSimilarCases[idx];
+    if (!c) return;
+
+    const excerpt = (c.query || '').substring(0, 1000);
+    const activeData = {
+      query: `RTI Case Reference: ${c.title}\nID: ${c.id}\nStatus: ${c.decision_label || c.decision}\n\nCase Content:\n${excerpt}`,
+      prediction: c.decision === 'accepted' ? 'Accepted' : 'Pending',
+      confidence: c.similarity_pct || 88,
+      casesCount: 1,
+      insights: [
+        `Case Reference: ${c.title}`,
+        `Document Type: ${c.doc_type}`,
+        `Period / Quarter: ${c.period}`
+      ],
+      draft: ''
+    };
+
+    localStorage.setItem('active_rti', JSON.stringify(activeData));
+    if (typeof loadChatContext === 'function') loadChatContext();
+
+    switchView('chat');
+
+    const chatInput = document.getElementById('chat-input');
+    if (chatInput) {
+      chatInput.value = `Tell me about the case "${c.title}" and what key points are relevant under RTI Act?`;
+      chatInput.focus();
     }
+    showToast(`Loaded "${c.title}" into Case Chat!`);
+  }
+
+  function useCaseAsDraft(idx) {
+    const c = cachedSimilarCases[idx];
+    if (!c) return;
+
+    const ta = document.getElementById('rti-input');
+    if (ta) {
+      ta.value = c.query || '';
+      const cc = document.getElementById('char-count');
+      if (cc) cc.textContent = ta.value.length + ' characters';
+    }
+
+    switchView('analyze');
+    switchTab('paste');
+    showToast(`Loaded query into Paste Text tab!`);
+  }
+
+  function copyCaseText(idx) {
+    const c = cachedSimilarCases[idx];
+    if (!c) return;
+
+    const text = c.query || c.snippet || '';
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(text).then(() => {
+        showToast('Case text copied to clipboard!');
+      }).catch(() => {
+        fallbackCopy(text);
+      });
+    } else {
+      fallbackCopy(text);
+    }
+  }
+
+  function fallbackCopy(text) {
+    const temp = document.createElement('textarea');
+    temp.value = text;
+    document.body.appendChild(temp);
+    temp.select();
+    document.execCommand('copy');
+    document.body.removeChild(temp);
+    showToast('Case text copied to clipboard!');
+  }
+
+  function toggleCaseFullText(idx, btn) {
+    const box = document.getElementById(`case-full-${idx}`);
+    if (!box) return;
+    const isShowing = box.style.display === 'block';
+    box.style.display = isShowing ? 'none' : 'block';
+    if (btn) {
+      btn.innerHTML = isShowing 
+        ? '<i class="ti ti-arrows-maximize"></i> Read Full Text' 
+        : '<i class="ti ti-arrows-minimize"></i> Hide Full Text';
+    }
+  }
+
+  function showToast(msg) {
+    let box = document.getElementById('toast-box');
+    let textEl = document.getElementById('toast-msg');
+    if (!box) {
+      box = document.createElement('div');
+      box.id = 'toast-box';
+      box.className = 'toast-box';
+      box.innerHTML = '<i class="ti ti-check"></i> <span id="toast-msg"></span>';
+      document.body.appendChild(box);
+      textEl = document.getElementById('toast-msg');
+    }
+    if (textEl) textEl.textContent = msg;
+    box.classList.add('show');
+    clearTimeout(box._timer);
+    box._timer = setTimeout(() => {
+      box.classList.remove('show');
+    }, 2800);
+  }
+
+  function escapeHtml(str) {
+    if (!str) return '';
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
   }
 
   function saveHistory(title, prediction, confidence) {
@@ -618,7 +1526,181 @@
       `;
     }).join('');
   }
+
+  /* ─────────────────────────────────────────────────────────────
+     INTERACTIVE RTI HANDBOOK LOGIC
+     ───────────────────────────────────────────────────────────── */
+  let currentHandbookTab = 'all';
+
+  function filterHandbook(rawQuery) {
+    const q = (rawQuery || '').trim().toLowerCase();
+    const clearBtn = document.getElementById('handbook-search-clear');
+    if (clearBtn) {
+      clearBtn.style.display = q.length > 0 ? 'inline-flex' : 'none';
+    }
+
+    const sections = document.querySelectorAll('.handbook-section');
+    let totalVisibleItems = 0;
+
+    sections.forEach(sec => {
+      const secCat = sec.getAttribute('data-category');
+      const matchesCategory = (currentHandbookTab === 'all' || currentHandbookTab === secCat);
+
+      if (!matchesCategory) {
+        sec.style.display = 'none';
+        return;
+      }
+
+      const items = sec.querySelectorAll('.handbook-item');
+      let visibleInSection = 0;
+
+      items.forEach(item => {
+        const keywords = (item.getAttribute('data-keywords') || '').toLowerCase();
+        const text = (item.textContent || '').toLowerCase();
+        const matchesSearch = !q || keywords.includes(q) || text.includes(q);
+
+        if (matchesSearch) {
+          item.style.display = '';
+          visibleInSection++;
+          totalVisibleItems++;
+        } else {
+          item.style.display = 'none';
+        }
+      });
+
+      sec.style.display = visibleInSection > 0 ? '' : 'none';
+    });
+
+    const emptyBox = document.getElementById('handbook-empty-state');
+    if (emptyBox) {
+      emptyBox.style.display = (totalVisibleItems === 0) ? 'block' : 'none';
+    }
+  }
+
+  function setHandbookTab(tabName) {
+    currentHandbookTab = tabName;
+    const chips = document.querySelectorAll('.handbook-tab-chip');
+    chips.forEach(chip => {
+      if (chip.getAttribute('data-tab') === tabName) {
+        chip.classList.add('active');
+      } else {
+        chip.classList.remove('active');
+      }
+    });
+
+    const searchInput = document.getElementById('handbook-search-input');
+    const query = searchInput ? searchInput.value : '';
+    filterHandbook(query);
+  }
+
+  function clearHandbookSearch() {
+    const input = document.getElementById('handbook-search-input');
+    if (input) {
+      input.value = '';
+      input.focus();
+    }
+    filterHandbook('');
+  }
+
+  function copyHandbookTemplate(btn, tplId) {
+    const el = document.getElementById(tplId);
+    if (!el) return;
+    const text = el.innerText.trim();
+
+    const finish = () => {
+      showToast('Application template copied to clipboard!');
+      if (btn) {
+        const origHTML = btn.innerHTML;
+        btn.innerHTML = '<i class="ti ti-check" aria-hidden="true"></i> Copied!';
+        btn.style.background = 'var(--color-success-light)';
+        btn.style.color = 'var(--color-success-dark)';
+        setTimeout(() => {
+          btn.innerHTML = origHTML;
+          btn.style.background = '';
+          btn.style.color = '';
+        }, 1800);
+      }
+    };
+
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(text).then(finish).catch(() => {
+        fallbackCopy(text);
+        finish();
+      });
+    } else {
+      fallbackCopy(text);
+      finish();
+    }
+  }
+
+  function loadHandbookTemplate(tplId) {
+    const el = document.getElementById(tplId);
+    if (!el) return;
+    const text = el.innerText.trim();
+
+    const ta = document.getElementById('rti-input');
+    if (ta) {
+      ta.value = text;
+      const cc = document.getElementById('char-count');
+      if (cc) cc.textContent = text.length + ' characters';
+    }
+
+    switchView('analyze');
+    switchTab('paste');
+
+    setTimeout(() => {
+      if (ta) {
+        ta.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        ta.focus();
+      }
+    }, 150);
+
+    showToast('Loaded template into Query Analyzer!');
+  }
+
+  function askCounselAboutTopic(topicTitle, queryOrTplId) {
+    let text = '';
+    const el = document.getElementById(queryOrTplId);
+    if (el) {
+      text = el.innerText.trim();
+    } else {
+      text = String(queryOrTplId || topicTitle);
+    }
+
+    const prompt = `I need legal guidance on an RTI matter regarding "${topicTitle}".\n\nDraft / Reference Context:\n${text}\n\nCould you please examine this under the RTI Act, 2005? Suggest key legal improvements, mention any relevant Central Information Commission (CIC) or Supreme Court precedents, and explain how to counter potential PIO objections.`;
+
+    const activeData = {
+      query: prompt,
+      prediction: 'Legal Inquiry',
+      confidence: 94,
+      casesCount: 0,
+      insights: [
+        `Topic: ${topicTitle}`,
+        'RTI Act 2005 Statutory Analysis',
+        'Precedent and Counter-Drafting'
+      ],
+      draft: text
+    };
+
+    localStorage.setItem('active_rti', JSON.stringify(activeData));
+    if (typeof loadChatContext === 'function') {
+      loadChatContext();
+    }
+
+    switchView('chat');
+
+    const chatInput = document.getElementById('chat-input');
+    if (chatInput) {
+      chatInput.value = prompt;
+      setTimeout(() => {
+        chatInput.focus();
+      }, 100);
+    }
+
+    showToast(`Loaded "${topicTitle}" into AI Legal Counsel!`);
+  }
 </script>
-<script src="script.js"></script>
+  <div id="toast-box" class="toast-box"><i class="ti ti-check"></i> <span id="toast-msg">Notification</span></div>
+  <script src="script.js"></script>
 </body>
 </html>

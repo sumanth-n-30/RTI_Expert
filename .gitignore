@@ -1,5 +1,5 @@
-﻿
 __pycache__/
 *.pyc
 chroma_storage/
-
+.env
+raw test/

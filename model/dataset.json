@@ -1,82 +1,1582 @@
 [
-  {"query": "What is the total budget allocated for road construction in Mumbai for 2023-24?", "status": "accepted"},
-  {"query": "How many complaints were received by the municipal corporation in 2022 and what action was taken?", "status": "accepted"},
-  {"query": "Provide copies of all tenders issued by the PWD department in the last financial year.", "status": "accepted"},
-  {"query": "What is the total expenditure on mid-day meal scheme in government schools in 2023?", "status": "accepted"},
-  {"query": "How many posts are sanctioned and how many are vacant in the district health department?", "status": "accepted"},
-  {"query": "Please provide details of funds received and utilised under MGNREGA scheme in our district.", "status": "accepted"},
-  {"query": "What are the eligibility criteria for availing the chief minister relief fund?", "status": "accepted"},
-  {"query": "Provide a list of all government hospitals in the city along with the number of beds.", "status": "accepted"},
-  {"query": "How many RTI applications were filed in the department in 2022-23 and how many were disposed?", "status": "accepted"},
-  {"query": "What is the procedure for obtaining a building construction permit from the municipality?", "status": "accepted"},
-  {"query": "Provide details of expenditure on COVID-19 vaccination program in the district.", "status": "accepted"},
-  {"query": "How many FIRs were registered under cybercrime in the state during 2022?", "status": "accepted"},
-  {"query": "What is the status of my complaint number 2345 filed on 12 March 2023?", "status": "accepted"},
-  {"query": "Provide details of all public toilets constructed under Swachh Bharat Mission in our ward.", "status": "accepted"},
-  {"query": "How many beneficiaries received PM Awas Yojana housing benefits in 2022-23?", "status": "accepted"},
-  {"query": "What is the total amount of pending dues from electricity consumers in the city?", "status": "accepted"},
-  {"query": "Provide the minutes of the last five meetings of the district planning committee.", "status": "accepted"},
-  {"query": "How many trees were cut in our area under the metro rail project and what compensation was given?", "status": "accepted"},
-  {"query": "What is the total amount spent on beautification of city parks in the last three years?", "status": "accepted"},
-  {"query": "Provide a copy of the annual report of the water supply department for 2022-23.", "status": "accepted"},
-  {"query": "How many licences for street vending were issued in our city last year?", "status": "accepted"},
-  {"query": "What is the recruitment process for constable posts in state police?", "status": "accepted"},
-  {"query": "How many farmers received crop insurance compensation in the district last year?", "status": "accepted"},
-  {"query": "Provide details of all schemes available for SC/ST students for higher education.", "status": "accepted"},
-  {"query": "What are the rules and regulations for garbage disposal in the municipal limits?", "status": "accepted"},
-  {"query": "How many pending cases are there in the consumer forum and what is the average disposal time?", "status": "accepted"},
-  {"query": "Provide details of the Smart City Mission projects approved for our city.", "status": "accepted"},
-  {"query": "What is the status of encroachment removal drive conducted in sector 5 last month?", "status": "accepted"},
-  {"query": "How much money was collected as property tax in our ward last financial year?", "status": "accepted"},
-  {"query": "Provide details of government land available for allotment to homeless families.", "status": "accepted"},
-  {"query": "What is the total salary and allowances paid to all employees in the education department?", "status": "accepted"},
-  {"query": "How many cases of child labour were detected and action taken by labour department in 2022?", "status": "accepted"},
-  {"query": "Provide a list of all approved industrial projects in the special economic zone.", "status": "accepted"},
-  {"query": "What is the procedure and timeline for resolving electricity billing complaints?", "status": "accepted"},
-  {"query": "How many government schools have functional toilets and drinking water facilities in the block?", "status": "accepted"},
-  {"query": "Provide details of subsidies given to handloom weavers in the district last year.", "status": "accepted"},
-  {"query": "What is the total number of registered voters in our constituency as of 2023?", "status": "accepted"},
-  {"query": "How many pollution violations were detected by the pollution control board in 2022-23?", "status": "accepted"},
-  {"query": "Provide copies of all environmental clearances issued to factories in the industrial area.", "status": "accepted"},
-  {"query": "What is the current status of the flyover construction project on highway 48?", "status": "accepted"},
-  {"query": "Please provide the personal home address and phone number of government officer Ramesh Kumar.", "status": "rejected"},
-  {"query": "Give me the salary details and bank account number of IAS officer Priya Sharma.", "status": "rejected"},
-  {"query": "Provide personal information including Aadhaar number and PAN of collector Mr. Verma.", "status": "rejected"},
-  {"query": "I want details of all cabinet discussions and deliberations on the new land acquisition policy.", "status": "rejected"},
-  {"query": "Give me all information about the ongoing police investigation into the murder case.", "status": "rejected"},
-  {"query": "Provide names and addresses of all witnesses in the corruption case against minister XYZ.", "status": "rejected"},
-  {"query": "I need information about troop movement and deployment in the border areas.", "status": "rejected"},
-  {"query": "Give me information about the personal life and family members of judge ABC.", "status": "rejected"},
-  {"query": "Provide details of all secret intelligence reports on terrorist activities.", "status": "rejected"},
-  {"query": "I want the home address of the whistleblower who filed a complaint against the department.", "status": "rejected"},
-  {"query": "Give me access to all confidential cabinet notes related to the budget 2023-24.", "status": "rejected"},
-  {"query": "Provide medical records and health information of employee number 4523.", "status": "rejected"},
-  {"query": "I want information about the private business dealings of CM's family members.", "status": "rejected"},
-  {"query": "Give me the personal mobile numbers of all secretaries to government.", "status": "rejected"},
-  {"query": "Provide information that would help me identify the source of a confidential report.", "status": "rejected"},
-  {"query": "I want all information related to the ongoing vigilance enquiry against officer Z.", "status": "rejected"},
-  {"query": "Give me the salary slips and personal tax returns of police inspector Mohan.", "status": "rejected"},
-  {"query": "Provide confidential trade secrets shared with government by private company ABC.", "status": "rejected"},
-  {"query": "I need the strategic defense plans and military base locations in the region.", "status": "rejected"},
-  {"query": "Give me personal details of all informers and agents working with CBI.", "status": "rejected"},
-  {"query": "Provide information that could endanger the life of a protected witness.", "status": "rejected"},
-  {"query": "I want information about a third party's private financial transactions with the bank.", "status": "rejected"},
-  {"query": "Give me personal caste and religion details of all employees in the department.", "status": "rejected"},
-  {"query": "Provide details of all private correspondences between ministers and officials.", "status": "rejected"},
-  {"query": "I want information about the personal marital disputes of a government officer.", "status": "rejected"},
-  {"query": "Give me the home addresses of all sitting judges of the high court.", "status": "rejected"},
-  {"query": "Provide all information about a person currently under witness protection.", "status": "rejected"},
-  {"query": "I want information about the private assets and properties of a police officer.", "status": "rejected"},
-  {"query": "Give me information about the private phone calls made by a government employee.", "status": "rejected"},
-  {"query": "Provide the personal email login credentials and passwords of government officials.", "status": "rejected"},
-  {"query": "I want to know details", "status": "rejected"},
-  {"query": "Give me all information about everything.", "status": "rejected"},
-  {"query": "Provide some details about some things that happened.", "status": "rejected"},
-  {"query": "I need information.", "status": "rejected"},
-  {"query": "What happened with the thing I asked about before?", "status": "rejected"},
-  {"query": "Give me everything you have on record.", "status": "rejected"},
-  {"query": "I want to know all details about a matter I cannot disclose.", "status": "rejected"},
-  {"query": "Provide information about a secret government operation I heard about.", "status": "rejected"},
-  {"query": "Give me data that will help me win my lawsuit against the government.", "status": "rejected"},
-  {"query": "Provide names of all informants who reported illegal activities in my factory.", "status": "rejected"}
+  {
+    "query": "What is the total budget allocated for road construction in Mumbai for 2023-24?",
+    "status": "accepted"
+  },
+  {
+    "query": "How many complaints were received by the municipal corporation in 2022 and what action was taken?",
+    "status": "accepted"
+  },
+  {
+    "query": "Provide copies of all tenders issued by the PWD department in the last financial year.",
+    "status": "accepted"
+  },
+  {
+    "query": "What is the total expenditure on mid-day meal scheme in government schools in 2023?",
+    "status": "accepted"
+  },
+  {
+    "query": "How many posts are sanctioned and how many are vacant in the district health department?",
+    "status": "accepted"
+  },
+  {
+    "query": "Please provide details of funds received and utilised under MGNREGA scheme in our district.",
+    "status": "accepted"
+  },
+  {
+    "query": "What are the eligibility criteria for availing the chief minister relief fund?",
+    "status": "accepted"
+  },
+  {
+    "query": "Provide a list of all government hospitals in the city along with the number of beds.",
+    "status": "accepted"
+  },
+  {
+    "query": "How many RTI applications were filed in the department in 2022-23 and how many were disposed?",
+    "status": "accepted"
+  },
+  {
+    "query": "What is the procedure for obtaining a building construction permit from the municipality?",
+    "status": "accepted"
+  },
+  {
+    "query": "Provide details of expenditure on COVID-19 vaccination program in the district.",
+    "status": "accepted"
+  },
+  {
+    "query": "How many FIRs were registered under cybercrime in the state during 2022?",
+    "status": "accepted"
+  },
+  {
+    "query": "What is the status of my complaint number 2345 filed on 12 March 2023?",
+    "status": "accepted"
+  },
+  {
+    "query": "Provide details of all public toilets constructed under Swachh Bharat Mission in our ward.",
+    "status": "accepted"
+  },
+  {
+    "query": "How many beneficiaries received PM Awas Yojana housing benefits in 2022-23?",
+    "status": "accepted"
+  },
+  {
+    "query": "What is the total amount of pending dues from electricity consumers in the city?",
+    "status": "accepted"
+  },
+  {
+    "query": "Provide the minutes of the last five meetings of the district planning committee.",
+    "status": "accepted"
+  },
+  {
+    "query": "How many trees were cut in our area under the metro rail project and what compensation was given?",
+    "status": "accepted"
+  },
+  {
+    "query": "What is the total amount spent on beautification of city parks in the last three years?",
+    "status": "accepted"
+  },
+  {
+    "query": "Provide a copy of the annual report of the water supply department for 2022-23.",
+    "status": "accepted"
+  },
+  {
+    "query": "How many licences for street vending were issued in our city last year?",
+    "status": "accepted"
+  },
+  {
+    "query": "What is the recruitment process for constable posts in state police?",
+    "status": "accepted"
+  },
+  {
+    "query": "How many farmers received crop insurance compensation in the district last year?",
+    "status": "accepted"
+  },
+  {
+    "query": "Provide details of all schemes available for SC/ST students for higher education.",
+    "status": "accepted"
+  },
+  {
+    "query": "What are the rules and regulations for garbage disposal in the municipal limits?",
+    "status": "accepted"
+  },
+  {
+    "query": "How many pending cases are there in the consumer forum and what is the average disposal time?",
+    "status": "accepted"
+  },
+  {
+    "query": "Provide details of the Smart City Mission projects approved for our city.",
+    "status": "accepted"
+  },
+  {
+    "query": "What is the status of encroachment removal drive conducted in sector 5 last month?",
+    "status": "accepted"
+  },
+  {
+    "query": "How much money was collected as property tax in our ward last financial year?",
+    "status": "accepted"
+  },
+  {
+    "query": "Provide details of government land available for allotment to homeless families.",
+    "status": "accepted"
+  },
+  {
+    "query": "What is the total salary and allowances paid to all employees in the education department?",
+    "status": "accepted"
+  },
+  {
+    "query": "How many cases of child labour were detected and action taken by labour department in 2022?",
+    "status": "accepted"
+  },
+  {
+    "query": "Provide a list of all approved industrial projects in the special economic zone.",
+    "status": "accepted"
+  },
+  {
+    "query": "What is the procedure and timeline for resolving electricity billing complaints?",
+    "status": "accepted"
+  },
+  {
+    "query": "How many government schools have functional toilets and drinking water facilities in the block?",
+    "status": "accepted"
+  },
+  {
+    "query": "Provide details of subsidies given to handloom weavers in the district last year.",
+    "status": "accepted"
+  },
+  {
+    "query": "What is the total number of registered voters in our constituency as of 2023?",
+    "status": "accepted"
+  },
+  {
+    "query": "How many pollution violations were detected by the pollution control board in 2022-23?",
+    "status": "accepted"
+  },
+  {
+    "query": "Provide copies of all environmental clearances issued to factories in the industrial area.",
+    "status": "accepted"
+  },
+  {
+    "query": "What is the current status of the flyover construction project on highway 48?",
+    "status": "accepted"
+  },
+  {
+    "query": "Please provide the personal home address and phone number of government officer Ramesh Kumar.",
+    "status": "rejected"
+  },
+  {
+    "query": "Give me the salary details and bank account number of IAS officer Priya Sharma.",
+    "status": "rejected"
+  },
+  {
+    "query": "Provide personal information including Aadhaar number and PAN of collector Mr. Verma.",
+    "status": "rejected"
+  },
+  {
+    "query": "I want details of all cabinet discussions and deliberations on the new land acquisition policy.",
+    "status": "rejected"
+  },
+  {
+    "query": "Give me all information about the ongoing police investigation into the murder case.",
+    "status": "rejected"
+  },
+  {
+    "query": "Provide names and addresses of all witnesses in the corruption case against minister XYZ.",
+    "status": "rejected"
+  },
+  {
+    "query": "I need information about troop movement and deployment in the border areas.",
+    "status": "rejected"
+  },
+  {
+    "query": "Give me information about the personal life and family members of judge ABC.",
+    "status": "rejected"
+  },
+  {
+    "query": "Provide details of all secret intelligence reports on terrorist activities.",
+    "status": "rejected"
+  },
+  {
+    "query": "I want the home address of the whistleblower who filed a complaint against the department.",
+    "status": "rejected"
+  },
+  {
+    "query": "Give me access to all confidential cabinet notes related to the budget 2023-24.",
+    "status": "rejected"
+  },
+  {
+    "query": "Provide medical records and health information of employee number 4523.",
+    "status": "rejected"
+  },
+  {
+    "query": "I want information about the private business dealings of CM's family members.",
+    "status": "rejected"
+  },
+  {
+    "query": "Give me the personal mobile numbers of all secretaries to government.",
+    "status": "rejected"
+  },
+  {
+    "query": "Provide information that would help me identify the source of a confidential report.",
+    "status": "rejected"
+  },
+  {
+    "query": "I want all information related to the ongoing vigilance enquiry against officer Z.",
+    "status": "rejected"
+  },
+  {
+    "query": "Give me the salary slips and personal tax returns of police inspector Mohan.",
+    "status": "rejected"
+  },
+  {
+    "query": "Provide confidential trade secrets shared with government by private company ABC.",
+    "status": "rejected"
+  },
+  {
+    "query": "I need the strategic defense plans and military base locations in the region.",
+    "status": "rejected"
+  },
+  {
+    "query": "Give me personal details of all informers and agents working with CBI.",
+    "status": "rejected"
+  },
+  {
+    "query": "Provide information that could endanger the life of a protected witness.",
+    "status": "rejected"
+  },
+  {
+    "query": "I want information about a third party's private financial transactions with the bank.",
+    "status": "rejected"
+  },
+  {
+    "query": "Give me personal caste and religion details of all employees in the department.",
+    "status": "rejected"
+  },
+  {
+    "query": "Provide details of all private correspondences between ministers and officials.",
+    "status": "rejected"
+  },
+  {
+    "query": "I want information about the personal marital disputes of a government officer.",
+    "status": "rejected"
+  },
+  {
+    "query": "Give me the home addresses of all sitting judges of the high court.",
+    "status": "rejected"
+  },
+  {
+    "query": "Provide all information about a person currently under witness protection.",
+    "status": "rejected"
+  },
+  {
+    "query": "I want information about the private assets and properties of a police officer.",
+    "status": "rejected"
+  },
+  {
+    "query": "Give me information about the private phone calls made by a government employee.",
+    "status": "rejected"
+  },
+  {
+    "query": "Provide the personal email login credentials and passwords of government officials.",
+    "status": "rejected"
+  },
+  {
+    "query": "I want to know details",
+    "status": "rejected"
+  },
+  {
+    "query": "Give me all information about everything.",
+    "status": "rejected"
+  },
+  {
+    "query": "Provide some details about some things that happened.",
+    "status": "rejected"
+  },
+  {
+    "query": "I need information.",
+    "status": "rejected"
+  },
+  {
+    "query": "What happened with the thing I asked about before?",
+    "status": "rejected"
+  },
+  {
+    "query": "Give me everything you have on record.",
+    "status": "rejected"
+  },
+  {
+    "query": "I want to know all details about a matter I cannot disclose.",
+    "status": "rejected"
+  },
+  {
+    "query": "Provide information about a secret government operation I heard about.",
+    "status": "rejected"
+  },
+  {
+    "query": "Give me data that will help me win my lawsuit against the government.",
+    "status": "rejected"
+  },
+  {
+    "query": "Provide names of all informants who reported illegal activities in my factory.",
+    "status": "rejected"
+  },
+  {
+    "query": "1. The amount received till date by WII from 'Sahyadri Tiger Reserve Conservation Foundation', Kolhapur through the CCFcum Field Director Sahyadri Tiger Reserve,Kolhapur (Maharashtra). 2..The purpose for which this amount hasbeen received by WII. 3. ",
+    "status": "accepted"
+  },
+  {
+    "query": "What happens to the tusks of an elephant who dies ina rescue centre P- I or a zoo L I OF INI\"l'A Who can take possession of the tusks of a dead elephant after they are I WILDLIFEINSTITUTE . removed 1 Righttp Informati Act, 2005 I ApI. Nd.ll Qtr. l Ye",
+    "status": "accepted"
+  },
+  {
+    "query": "1. WII/CAMPA/190093 Paramjit Kaur 14.05.2019 12. WII/CAMPA/190249 SagarikaDas 14.05.2019 13. WII/CAMPA/190308 ShahidAhmad Dar 14.05.2019 14. WII/CAMPA/190278 Shanti Kumari 14.05.2019 . 15. WII/NMGC/190270 ShikhaSemwal 14.05.2019 16. WII/CAMPA/190245 ",
+    "status": "accepted"
+  },
+  {
+    "query": "primarily pertains to Wildlife Institute of Remarks: India, Dehradun. RTI may be transferred accordingly. Electronically Transferred from Language of English Type ofReceipt: Other Public Authority Request: Name: Balbir Singh Chauhan Gender: Male I La",
+    "status": "accepted"
+  },
+  {
+    "query": "1.no Reg.no Name Date of Interview 1. WII/NMGC/190239 Abhimanyu Anand Singh 14.05.2019 2. WII/CAMPA/190323 Ameen Thondali 14.05.2019 3. WII/NMGC/190287 DivyanshPanthari 14.05.2019 4. WII/CAMPA/190064 EndreaMoirangthem 14.05.2019 5. WII/CAMPA/190025 H",
+    "status": "accepted"
+  },
+  {
+    "query": "by Shri B.S.Chauhan under RTI Act,2005- regarding An Online RTI Reg.No. WLIOI/R/2019/80017 dated 14/06/2019 (RTI-16/2019-20) of Shri Balbir Singh Chauhan, Dehradun electronically transferred by MoE:FCC was received for providing point wise informatio",
+    "status": "accepted"
+  },
+  {
+    "query": "Please find attached the RTIapplication. I II II I",
+    "status": "accepted"
+  },
+  {
+    "query": "GtI'1Cf)I:fI To 1ltlft): The chief Public Information Officer Director Directorate Forensics Science Lab Delhi Date: 27 March 2019 UTEOFtNOlA Subject: Seeking Information under RTIAct 2005 Section 7(1) &4 WI OL FElNSTlT. nAct 2005 Ri ht to 'nformatlq",
+    "status": "accepted"
+  },
+  {
+    "query": "2)Posts onlyrelated to GiS, Geoinforrnatics, Remote Sensing, 'I:fiTft): ImageProcessing, Spatialanalysis 3) Detailsrequired. Candidate details, Qualification, Experience, Previous employer,Category (meaning Gen or SC/ST - under whichcategoryapplicati",
+    "status": "accepted"
+  },
+  {
+    "query": "%cfiTif{1llCfcfiTCf1'31l-<IT(UT (jCfi 3lT'@%'3W8 3fu: '3BCIiT::ran cfiT'¥IT<fit if{mlf it q;::<f31Rffi1lT '3ffi: m 11<fqfWf Km3lT <fiT::ran cfiT GfitIT ...., e-, e-, e <fit I >mff I II I Save",
+    "status": "accepted"
+  },
+  {
+    "query": "1. Certified copies of Information regarding - Total sanctioned, vacant and filled positions in 'Technical' and 'Administrative' cadre with post breakup as on 1stApril 2016, 1stApril 2017, 1st April 2018 and 1stApril 2019. 2. Certified copies of docu",
+    "status": "accepted"
+  },
+  {
+    "query": "1. Certified copies of Information regarding - Total sanctioned, vacant and filled positions in 'Technical' and 'Administrative' cadre with post breakup as on 1 st April 2016. Kindly provide specific information only for the period 1stApril 2016. RTI",
+    "status": "accepted"
+  },
+  {
+    "query": "Please find the file attached. - - I II II I",
+    "status": "accepted"
+  },
+  {
+    "query": "Cat due to Rail accidents inIndia since 1990. Q.5) Please provide listof top 5 endangered animal species ofIndia which are highly affected by train and road accidents inthe last decade. Q.6) Please provide statewise and yearwise data of number of leo",
+    "status": "accepted"
+  },
+  {
+    "query": "Wildlife Institute of India conducted a qualifying written test on 05.05.2019 for shortlisting of candidates for selection of XVII M.Sc., course inWildlife. , QUERY No.1 Please furnish the category wise (OC, OBC, SC & ST) cut off marks fixed for shor",
+    "status": "accepted"
+  },
+  {
+    "query": "xl\\ill41<:'t flRlClI<:'tll ,:kdxl'<!'Ju\\S m:gnIDl~/ R-l(2) (3TT\"Xt)~)/\\ifio~o (~)/2013 ~ '\" =-Cr-I\"'(1~vC?bIlx=R-Q.fR, i1~ 61 '1l. ~: ~ <:6. ~ ~- 2005 <:6 3R'f1ffi ~ ~ ~ \\JfA <:6",
+    "status": "accepted"
+  },
+  {
+    "query": "CfiIt!1i61~-Pl~~ICh lfliHlt!1 ~ ~ ~, 3Illifbl\"l 3IIliPttiJt 2005 3I-tI'(d 3I1~&1tal 1. rgC(1jJI\\il1 ~,[ ~ 2016 ~ mC(1jJI\\ilwft' 3lR£ffUT~ 3T1TfUY\"l 2. 3TJtfCfi ~ 1l·Cff.t 2017-18, 2018-19 II ChI ~ ~\"1rntf)' lKi ~ ~",
+    "status": "accepted"
+  },
+  {
+    "query": "on Construction of Kandi Road through Corbett under RTIAct, 2005 requested vide Information Sought ( i1Hq;I",
+    "status": "accepted"
+  },
+  {
+    "query": "TheCentral Public Information Officer, Ri9.I.'if.'\".',;informatjf Act-, wr\"Q.-/ ' ~ 2-0 \\ .ADDRESS OF THE 5, 6, 7 Jaibun Tower, Opp Shalibhadra, Kashimira, r APPLICANT: Mira Road (East), Thane - 401107 PARTICULARS OFINFORMATIONAND DOCUMENTSREQUIREDin",
+    "status": "accepted"
+  },
+  {
+    "query": "To, The Public Information Officer, Wildlife Institute of India, Chandrabani, Dehradun I I Subject: Request for information under the",
+    "status": "accepted"
+  },
+  {
+    "query": "How many hunters and poachers have arrested by gir forest department sofar in last 5years. Istheir any internal officers involved. Isthe Natural habitat of Lions, Gir forest is affected by encroachment and illegal mining or any other activities. Ifye",
+    "status": "accepted"
+  },
+  {
+    "query": "Kindly provide the following information as per the RTI Act,2005. 1.What isthe present state wise land area coverage of Protected Areasm India for the purpose of Biodiversity Conservation 2. What are the different schemes and projects of Central Gove",
+    "status": "accepted"
+  },
+  {
+    "query": "J1Hq;I I lJilft): Kindly provide the full report, not the executive summery, Ofthej latestAll India Tiger Estimation process I II I Save",
+    "status": "accepted"
+  },
+  {
+    "query": "INFORMATION REGARDING NAME OF THE NATIONAL : ANIMAL &NATIONAL BIRD OF INDIA. I KINDLY DO NEEDFUL FOR THE SAME. .?P FOR P<? ITIV REPLY. \"-----------11 , I II I I I Save",
+    "status": "accepted"
+  },
+  {
+    "query": "Acopy of letter No. WII!DWIIIMisc./03/20 18Dated 1610112019. I I II II I",
+    "status": "accepted"
+  },
+  {
+    "query": "2) Details of field study report to safeguard the Elephant corridor at Deepor Beel area as Suggested by Wildlife Institute ofIndia , Dehradun by engaging a consultant- Delhi Integrated Multi-Model Transit System Ltd. kashmere Gate Delhi- 110006. I II",
+    "status": "accepted"
+  },
+  {
+    "query": "immunocontraception on wild elephants. Ifyes, provide details The expected reduction inthe number of elephants after Irnmuno contraception project is implemented inthe period of 5years. The current area (in sqkm) under elephant corridors. Change inth",
+    "status": "accepted"
+  },
+  {
+    "query": "immunocontraception onwild elephants. Ifyes, provide details The expected reduction inthe number of elephants after Immuno contraception project is implemented inthe period of 5years. The current area (in sq km) under elephant corridors. Change inthe",
+    "status": "accepted"
+  },
+  {
+    "query": "UlHq;lfl lit1ft): Such ata transpar ncy will only provide much needed impetus to.achieve full ha Itat.potential of 10000 -12000 tigers inwild I with deeper examination&plugging the holes. jI Thank You -- - I II I Save",
+    "status": "rejected"
+  },
+  {
+    "query": "para a) and b) ofRTI istransferred through physical letters. Reply of the RTIapplication may be sent by post to the applicant Original RTI Text: directly with a copy to RTI Section. I II II I",
+    "status": "accepted"
+  },
+  {
+    "query": "i1Hcpl The proposed road site from gairad to deepdiya was to be lWfi): inspected by the team of scientist of WII as per the minutes of 43 rd meeting ofNBWL in2017. In this regard please provide following information l.Please inform the date on which ",
+    "status": "accepted"
+  },
+  {
+    "query": "i1Hq;I WLIOI/R/20 19/50023) - lfilft): I) No. WII/DWllIMisc./03/2018 Dated 28/8/2018. 2)No. W/362/CON/N-K/MiscINGT/Statu Dated 1011212018. 3)No. WLlFGIOA No.19/2014/EZ Dated 10/01/2019 I II I Save",
+    "status": "accepted"
+  },
+  {
+    "query": "ifHq;I:fI Sanctuary inTheni District of Tamilnadu, showing itscomplete lrtlfi): extent covering alltalukas in its fold along with GPS longitude and latitude coordinates. I II II I",
+    "status": "accepted"
+  },
+  {
+    "query": "RTI Appeal Registration WLIOI/A/E/21/00008 RTI Appeal Received 22/04/2021 RTI Request Registration WLIOI/R/E/21/00025 RTI Request 17/03/2021 Name : Rohith Srinivasan Gender : Male no.5 401 baggyum Samruddhi,first cross street, panchayat main",
+    "status": "accepted"
+  },
+  {
+    "query": "RTI Appeal Details https://www.rtionline.gov.in/RTIMIS/NODAL/rti_appeal_details.php?... RTI Appeal WLIOI/A RTI Appeal Received 31/10/2020 Registration No. : /E/20/00013 Date : RTI Request WLIOI/R RTI Request 01/08/2020",
+    "status": "accepted"
+  },
+  {
+    "query": "RTI Appeal Details https://www.rtionline.gov.in/RTIMIS/NODAL/rti_appeal_details.php?re... RTI Appeal WLIOI/A RTI Appeal Received 04/11/2020 Registration No. : /E/20/00014 Date : RTI Request WLIOI/R RTI Request 23/10/2020",
+    "status": "accepted"
+  },
+  {
+    "query": "in RTI has been provided by WII, except the following information: 1) Question paper of qualifying exam conducted as per advertisement WII/ADM/2012-13/17 According to RTI act 2005, clause 2(f), \"information\" means any material in any form, including ",
+    "status": "accepted"
+  },
+  {
+    "query": "1. Total No of Wild Animals radio collared in various states in collaboration with WII and respective states in the current 5 Text of RTI First Appeal Years 2. Kindly furnish copy of investigation report for the Wild : Animals death due to Radio Coll",
+    "status": "accepted"
+  },
+  {
+    "query": "1. KIndly provide my information under RTI act 2005 section 2(f) 1 of 1 15-02-2021, 10:04 am",
+    "status": "accepted"
+  },
+  {
+    "query": "by Shri M.D. Text of RTI First Appeal : Gupta on the representation dated 22.07.2020 and reminders dated 24.08.2020, 22.10.2020, 06.11.2020, 24.11.2020 the representation has been received in the office and is under process. The reply will be given t",
+    "status": "accepted"
+  },
+  {
+    "query": "by Shri M.D. Text of RTI First Appeal : Gupta on the representation dated 06.08.2020 and reminders dated 24.08.2020, 22.10.2020, 06.11.2020, 24.11.2020, 15.12.2020, 31.12.2020, 18.01.2021, the representation has been received in the office and is und",
+    "status": "accepted"
+  },
+  {
+    "query": "RTI Appeal Registration No. WLIOI/A/E/21/00006 RTI Appeal Received 13/03/2021 RTI Request Registration No. WLIOI/R/E/21/00017 RTI Request 13/02/2021 Address : near State bank of india , DharampurHaridwar road Dehradun CPIO of Public Authority 25519 C",
+    "status": "accepted"
+  },
+  {
+    "query": "by the applicant can not be provided under Text of RTI First Appeal : section 8 (d) of RTI Act 2005”. The reason given by the CPIO for not providing the required information is not appropriate hence not acceptable. It is further added that the inform",
+    "status": "accepted"
+  },
+  {
+    "query": "1A. If Yes kindly furnish Complete Detailed List for the same 1B. Count of Wild Animals species wise animals found Scientifically positive. SPECIAL NOTE . In case the reply is ready its not necessary to wait for 30 days information disposal to speed ",
+    "status": "accepted"
+  },
+  {
+    "query": "2 If animals are deceased copy of the Post Mort-em DNA Forensics reports 3. If Animals are alive - complete research and study report approved by MoEFCC",
+    "status": "accepted"
+  },
+  {
+    "query": "If so, how many such animals are monitored till date How much money has been spent on such projects by the government Original RTI Text : Are movement of wild animals namely elephants and tigers in India, monitored through radio collar or other track",
+    "status": "accepted"
+  },
+  {
+    "query": "��नक�र� 2. Provide me the copy of the above mentioned detailed study म��ग�): report carried out by the Wildlife Institute of India (WII) to ascertain the impact of the power line passing through Deepor Beel, Assam to the avifauna. 3. The information ",
+    "status": "accepted"
+  },
+  {
+    "query": "Dear Sir/ Madam : Here by I Megha Seehra is a student pursuing my post graduation degree. For my research work I would like to know the current correct status of the population of wildlife creatures - Tigers,Deer,Rhinoceros,Sloth Bear. I will be wait",
+    "status": "accepted"
+  },
+  {
+    "query": "��नक�र� Dear Sir/Madam, म��ग�): The following information is sought regarding Dudhwa National Park. (1) The list names of different species of mammals in the area along with their respective count as of today. (2) The list names of different species ",
+    "status": "accepted"
+  },
+  {
+    "query": "��नक�र� Assam through non-invasive approaches. म��ग�): The information may be provide via email at rohitskaziranga@gmail.com",
+    "status": "accepted"
+  },
+  {
+    "query": "year-wise). 6. Year-wise population of the Great Indian Bustard in the areas in which the sterilized dogs have been released. 7. Year- wise population of dogs in the areas in which the sterilized dogs have been released. 8. Number of pregnant bitches",
+    "status": "accepted"
+  },
+  {
+    "query": "No. WIl/RTI/CPIO/2020-21 (Qtr-I) .i_i2. 'Jy nJ. L'C>)_t> Sub.: Information under RTI Act, 2005-reg. Ref.: Your RTI Application dated 14 May, 2020 Please refer to your application cited above under RTI Act, 2005. Inthis context, the point-wise",
+    "status": "accepted"
+  },
+  {
+    "query": "To, : The Public information Officer, Department of Forest and wildlife Subject: Request for Information under",
+    "status": "accepted"
+  },
+  {
+    "query": "��नक�र� Swami Wild Life Sanctuary at Deogarh, district Lalitpur, Uttar म��ग�): Pradesh.",
+    "status": "accepted"
+  },
+  {
+    "query": "RTI Appeal Details https://www.rtionline.gov.in/RTIMIS/NODAL/rti_appeal_details.php?... RTI Appeal WLIOI/A RTI Appeal Received 30/08/2020 Registration No. : /E/20/00010 Date : RTI Request WLIOI/R RTI Request 26/07/2020",
+    "status": "accepted"
+  },
+  {
+    "query": "REF:WII.letter No.WII/RTI/ADMIN/2020-21 Dt.21/9/2020 Wit!) due respect It isstated that anapplication on dt. 11.8.2020 waswritten regarding RTI.Inthis application Thecopies of few pagesof servicebook ofSh. MD Gupta, Academic Officer (Ret.) was reques",
+    "status": "accepted"
+  },
+  {
+    "query": "INFORMATION ~ ~ Wildlife Institute of India ~1f: 3fTtI'CPT.3fRtTJITf trn m'1iq; 18.03.2020 'U1) fij;~ 1)28.05.2020 q;)'IDt<f g3fT ~ JfRtt~ ~, 2005 ~ ~ i3fffiffild ~ ~ cpT~I ~ ¢tf -q, ~~~cft\\jf[~~fcp~ Cbltlfe1t1-q~~ jl~tll~l'~~-q \\51l'ictJlt1 i3'dxl;@",
+    "status": "accepted"
+  },
+  {
+    "query": "Dear Madam/Sir You are kindly requested to please provide following information in relation to the Additional In charge as Director/head of the institute of the Autonomous bodies under MOEF&CC Govt of India (a) Name along with date of appointment of ",
+    "status": "accepted"
+  },
+  {
+    "query": "4. Certified photocopy of details of head wise and year wise received budget for WII-NMCG Project - Phase - I. 5. Certified photocopy of details of head wise and year wise expenditure for WII-NMCG Project - Phase - I till the completion of phase I. 6",
+    "status": "accepted"
+  },
+  {
+    "query": "File No. WII/RB-NMCG/2019 (File related with Contractual Engagement of Accounts Officer (PMU.3) under NMCG Project). 2. Certified photocopy of correspondence side page No. 131-143/c of File No. WII/RB-NMCG/2019 (File related with Contractual Engageme",
+    "status": "accepted"
+  },
+  {
+    "query": "��नक�र� Sir, Please provide the following information under section 06 of the म��ग�):",
+    "status": "accepted"
+  },
+  {
+    "query": "under RTI Reply 1. Pleaseprovidethe RevisedAction Documents/reportincontextofyour RTIapplicationarecollected Planfor liontranslocationfrom Gir, fromconcerned authorityatWII andcontain 142pages. Gujaratto Kuno,MadhyaPradesh (ThirdDraftafterincorporati",
+    "status": "accepted"
+  },
+  {
+    "query": "under RTI Reply 1. Pleaseprovideacopy ofthe report by A reportisavailable atWIIandcontain 178pages. Wildlife Instituteof Indiaonthe environmental damage caused dueto As mentioned inyouremail that \"nocertifiedhardcopy thegaswell blowout atafacility by",
+    "status": "accepted"
+  },
+  {
+    "query": "byyou isattached herewithas Annexure-I. Incase, you want to go for an appeal in connectionwith the information provided, you mayappeal to the Appellate Authority indicatedbelowwithin thirty daysfromthe date of receiptof this letter. Director, WII FAA",
+    "status": "accepted"
+  },
+  {
+    "query": "byyou is attached herewithas Appendix-I. In case, you want to go for an appeal in connection with the information provided, you may appeal to the Appellate Authority indicatedbelowwithin thirty days from the date of receiptof this letter. Director, W",
+    "status": "accepted"
+  },
+  {
+    "query": "under RTI Reply 1. Kindly requested to furnish Pleaseseeattached Annexure-I for information in regard to laboratory count of DNAbased analysis of wild count of DNA sampling done for animals done atWII. Wild Animals between January 2017-June 2020 Inca",
+    "status": "accepted"
+  },
+  {
+    "query": "byyou isattached herewithas Annexure-I. Incase, you want to go for an appeal in connectionwith the information provided, you mayappealto theAppellate Authority indicatedbelowwithin thirty daysfrom the date of receiptof this letter. Director, WII FAA ",
+    "status": "accepted"
+  },
+  {
+    "query": "under RTI Reply 1.Animal Censusas monitored year i. All information is in publicdomain at wise for 2006,2010,2014,2018 wii.gov.in underTiger Reports. hence Genderwise, Age wise further ii. Dataon age is not available. Dataon sex bifurcation requested",
+    "status": "accepted"
+  },
+  {
+    "query": "under RTI Reply 1. Kindly requested to furnish Pleasesee attached Annexure-I for information in regard to laboratory count of DNAbased analysis of wild count of DNA sampling done for animalsdone atWII. Wild Animals between January 2017-June 2020 Inca",
+    "status": "accepted"
+  },
+  {
+    "query": "byyou is attached herewithas Annexure-I. Incase, you want to go for an appeal in connectionwith the information provided, you mayappealto theAppellate Authority indicatedbelowwithin thirty daysfromthe date of receiptof this letter. Director, WII FAA ",
+    "status": "accepted"
+  },
+  {
+    "query": "No. Wil/ADM/2017 -18/01 Dated: ~ ~August, 2017 Pension Payment Order analogous to Govt of India, Ministry of Personnel Public Grievances Pensions OM No. 38/37/20161 P&PW(A) (i) dated 04th August, 2016 in respect of Shri Mata Deen Gupta, Wildlife Inst",
+    "status": "accepted"
+  },
+  {
+    "query": "under RTI Reply 1. A certified copy Necropsy/ Post- WI! does not conduct Necropsyor mortem, DNAof animals identifiedas identify man eaters through DNAof Man Eater in past 10years (ifany) animals. Incase, you want to go for an appeal in connectionwith",
+    "status": "accepted"
+  },
+  {
+    "query": "byyou is attached herewithas Annexure-I. Incase, you want to go for an appeal in connection with the information provided, you mayappeal to theAppellate Authority indicatedbelowwithin thirty daysfrom the date of receiptof this letter. Director, WII F",
+    "status": "accepted"
+  },
+  {
+    "query": "byyou isattached herewithas Annexure-I. Incase, you want to gofor an appeal in connectionwith the information provided, you may appealto the Appellate Authority indicated belowwithin thirty daysfromthe date of receiptof this letter. Director, WII FAA",
+    "status": "accepted"
+  },
+  {
+    "query": "under RTI Reply 1. IfAnimals complete post mortem is conducted No Post-Mortem is byWII:YES/NO conducted byWII 2. If DNASampling is performed byWII: Yes/No Yes 2A. IfYes, Kindly provide the count of DNAprofiling Please see attached of Felines performe",
+    "status": "accepted"
+  },
+  {
+    "query": "byyou isattached herewith as Annexure-I. Incase, you want to go for an appeal in connectionwith the information provided, youmayappeal to the Appellate Authority indicatedbelowwithin thirty daysfromthe date of receiptof this letter. Director, WII FAA",
+    "status": "accepted"
+  },
+  {
+    "query": "!.l:jl\"WI~~~;!';:U~:;;I\"I.l'It!!IO\\~~;",
+    "status": "accepted"
+  },
+  {
+    "query": "till date. 4. Certified photocopy of details of head wise and year wise expenditure for WII-NMCG Project - Phase - II from date of commencement of project to till date. 5. Certified photocopy of both side (Debit and Credit side) written all pages of ",
+    "status": "accepted"
+  },
+  {
+    "query": "by you is attachedherewith as Annexure-I. Iwould also like to inform you that the Institutewas completely",
+    "status": "accepted"
+  },
+  {
+    "query": "NO· MII/~L.I/>:dlO/ZOZO-Z~ )OJJ-III(/ 99 .4b?:t.l. ~~ ~' :2005 ~QQQ 'Elli8J@p ~ ~ ~ ~I illiJ2tJ tt' rlli$.llil t::JW*~ \\{jle?4lfl ~ ~~ ~~~ ~~~ ~ ~ill 'iliH 'illh~ nlH?4lfl ~~~~~~?Ill ~ '.K.jild'lth zoos' ~",
+    "status": "accepted"
+  },
+  {
+    "query": "under RTI Reolv under RTI 1 . All correspondence between Wildlife Institute of India and Ministry of Environment, Forest and Climate Change and any other stakeholder regarding the sections of National Please see attached Annexure-1 Google Drive link ",
+    "status": "accepted"
+  },
+  {
+    "query": "byyou is attached herewith as Annexure-I. Incase, you want to gofor an appeal in connectionwith the information provided, you mayappeal to the Appellate Authority indicatedbelowwithin thirty daysfrom the date of receiptof this letter. Director, WII F",
+    "status": "accepted"
+  },
+  {
+    "query": "under RTI Reply under RTI All correspondence/ letters/ project documents related to Project Dolphin shared between the lS y) Wildlife Institute of India and the Ministry of c .. 1. Environment, Forest and Climate Change, Please see attached Annexure-",
+    "status": "accepted"
+  },
+  {
+    "query": "1. Central Public Information Officer, Wildlife Institute of India, Dehradun - 248001 2. Shri M.D. Gupta, 8/11, Kaulagarh Road, Anand Vihar, Dehradun 3. PS to Director, WII, Dehradun ::2::",
+    "status": "accepted"
+  },
+  {
+    "query": "1. Central Public Information Officer,Wildlife Instituteof India, Dehradun- 248001 2. Shri M.D. Gupta, 8/11, Kaulagarh Road,Anand Vihar, Dehradun 3. PSto Director,WII, Dehradun ::2::",
+    "status": "accepted"
+  },
+  {
+    "query": "where. Kindly share the exact locations like if it will go from jakhalabandha to kohora ,then upto how many kilometres beyond kohora. Kindly see the attached covering letter. The mentioned documents in",
+    "status": "accepted"
+  },
+  {
+    "query": "1.hasbeen deposited to cashierW.tl. :' .Y r: t•>n: Jre,,I. J.Y- ., l ' '.\".1\",1 f ,iUM N,r •i,. t . , . . :1, I; ,. .I , j' ,.",
+    "status": "accepted"
+  },
+  {
+    "query": "under RTI Reply under RTI WhatwastheincreaseordecreaseinIndia's tigerpopulationintheyear2019comparedto 1. theyear2018? RefertoWIIwebsiteof\"TigerReports\" .Reportsareavailablein Whichnationalparkhasthemaximum publicdomain. 2. populationoftigersinIndiai",
+    "status": "accepted"
+  },
+  {
+    "query": "Animals Radio Collared Till Date 6. Current Status of all Radio Collared Animals (year wise report requested for each radio collared Tiger) 7. In case information is not available, may kindly quote a valid reason. Special Note 1. It is requested that",
+    "status": "accepted"
+  },
+  {
+    "query": "1)ofRTI Act, 2005. Thedetails ofRTI application (Annexure-I) aregiven below: A licant Name RTINo. A lication Date Application Receipt App. S.No.63 Date and No. Information pertains Research/Academics to Section/ De artment",
+    "status": "accepted"
+  },
+  {
+    "query": "supplied) 3.Name of the authority or person recognised the program 4. research data for the Objective of Radio Collar Program to larger public.(if any) Special Note 1. It is requested that in consideration to green Environment email copy shall be pro",
+    "status": "accepted"
+  },
+  {
+    "query": "under RTI Reply 1 Whether Director, Wildlife Institute Yes of India haswritten any letter to Ministry of Environment, Forest & Climate Change,Government of India in response to Office Memorandum Dated 9.10.2020 which talks about rationalization of au",
+    "status": "accepted"
+  },
+  {
+    "query": "years, separately for written and interview exam. 3. Kindly provide list of selected candidates in the last 5 years entrance exam. 1 of 1 03-11-2020, 02:59 pm",
+    "status": "accepted"
+  },
+  {
+    "query": "2. In case the reply is ready its not necessary to wait for 30 days information disposal to speed up the process of disposal of information Special Note 1. It is requested that in consideration to green Environment email copy shall be provided sangit",
+    "status": "accepted"
+  },
+  {
+    "query": "To, Public Information Officer मांगी): Tyagraj Marg Area, Teen Murti Road Area, New Delhi, Delhi 110004. Subject - Information related to the Ministry of Tourism under the application under",
+    "status": "accepted"
+  },
+  {
+    "query": "20, 2020 regarding environmental/ wildlife impact of proposed मांगी): greenfield airport at Chandrapur, Maharashtra, and the suggested mitigation measures. 1 of 1 03-11-2020, 03:08 pm",
+    "status": "accepted"
+  },
+  {
+    "query": "by you is attached herewith as Annexure-I. In case, you are not satisfied with the information provided above, you may file an appeal to the First Appellate Authority indicated below within thirty days from the date of receipt of this letter. Directo",
+    "status": "accepted"
+  },
+  {
+    "query": "conflicts. 2.Please provide copies of correspondence between all State Forest departments and the WII, wherein states have requested for the identity of specific problem tigers via images from the national tiger database for comparison & movement pat",
+    "status": "accepted"
+  },
+  {
+    "query": "\"t2 <e-t=<,~- tr~..; ~~ ~ J?(-=><)(~",
+    "status": "accepted"
+  },
+  {
+    "query": "1. The details of promotions/upgradations/MACP/ACP in respect Shri P.K. Aggarwal, Deputy Registrar,WII from the date of his initial appointment to till date in WII,Dehradun 2. The position of Assistant Grade-I during 21.10.2008 to 19.10.2013 may be f",
+    "status": "accepted"
+  },
+  {
+    "query": "Regulations ofWI!. J of i 16-12-2020,11:57am",
+    "status": "accepted"
+  },
+  {
+    "query": "recommendation. 3) As per Advt. WII/ADM/2018/46, for the selection of candidates for scientific posts of Scientist C, a qualifying written exam was conducted. Please send the hard copy of question paper of such written exam. In addition, send the lis",
+    "status": "accepted"
+  },
+  {
+    "query": "SPECIAL NOTE A. It is requested that in consideration to green Environment email copy shall be provided sangita4wildlife@gmail.com B. In case the reply is ready its not necessary to wait for 30 days information disposal to speed up the process of dis",
+    "status": "accepted"
+  },
+  {
+    "query": "to Radio Collars SPECIAL NOTE A. It is requested that in consideration to green Environment email copy shall be provided sangita4wildlife@gmail.com B. In case the reply is ready its not necessary to wait for 30 days information disposal to speed up t",
+    "status": "accepted"
+  },
+  {
+    "query": "1. Copy of the GIB Conservation Action Plan created by the Wildlife Institute of India for the Ministry of Environment, Forest and Climate Change as ordered by the National Green Tribunal. 1 of 1 28-12-2020, 09:56 am",
+    "status": "accepted"
+  },
+  {
+    "query": "3.Year Wise List of Animals Radio Collared till this date as on 23.12.2020 4.DNA Profiling and Sampling of Animals died due to Radio Collars till this date 23.12.2020 SPECIAL NOTE A. It is requested that in consideration to green Environment email co",
+    "status": "accepted"
+  },
+  {
+    "query": "ROAD, UTTARAKHAND. 2. If yes, please provide the copy of the above mentioned Assessment Report. In order to save Public Exchequer, applicant requests you to please provide the soft copy of the Reply on the applicants email id which is advocategauravk",
+    "status": "accepted"
+  },
+  {
+    "query": "Program- Name of the Individual or Team Members with their designations 2. Age of the animals chosen for Radio Collaring 3. Name of the Agency Recording movement , telemetry, monitoring of Radio Collared Animal 1. Name of the Agency Recording monitor",
+    "status": "accepted"
+  },
+  {
+    "query": "4. Current Status of All Animals Radio Collared and their available current/last/fresh report 5. Periodic fund Utilisation Certificate report for Radio Collar program Last, Fresh, Current 6. Any Other Information related to 7. Cost of one Radio Colla",
+    "status": "accepted"
+  },
+  {
+    "query": "Asiatic lion to Kuno Palpur. 2. Copy of the most recent draft of this plan. 3. All documentation related to all correspondence of the committee by minutes. 4. Progress of all of committees work from 8 March 2018 to 12 February 2021. 1 of 1 15-02-2021",
+    "status": "accepted"
+  },
+  {
+    "query": "3. Whether any objections have been raised of Wild Life Institute मांगी): of India regarding establishment of solar power plants and transmission lines for the solar power plants being established at village Chhayan and Askandra? 4. Whether Wild Life",
+    "status": "accepted"
+  },
+  {
+    "query": "for point no. 1B मांगी): To The Office of the CPIO Additional Director General of Forest & Wildlife Preservation(ADGF WL) Original RTI Text : May Kindly furnish certified or true copies of the below requested information for the Chandrapur Division b",
+    "status": "accepted"
+  },
+  {
+    "query": "Jw, R{J.V-;t,;, _~~ ..._rAc* _w9S-· - j) rli\"'joJo' «V\\ 'M~ ft.M.efD'V>-el u..U(.ct.L.i~ uJ,,;cM> (..U'JJ. I&t> ~...ft>e) ~ ~",
+    "status": "accepted"
+  },
+  {
+    "query": "Information As per attached Application sought):",
+    "status": "accepted"
+  },
+  {
+    "query": "Information / 2015-16 / 09. sought): 4. Certified photocopy of noting side page no. 37 to 43 / n of File No. WII / ADM / 2015-16 / 09. 5. Certified photocopy of correspondence side page no. 392 to 393 / c and 419 to 423 / c of File No. WII / ADM / 20",
+    "status": "accepted"
+  },
+  {
+    "query": "This is to intimate you that the matter has been scrutinized at Institute level and has been disposed off as No merit found. Kindly provide the following information regarding above under under RTI Act 2005 : 1. Name and designation of officials invo",
+    "status": "accepted"
+  },
+  {
+    "query": "Information details of number of tigers in chandrapur maharashtra from sought): 2015 till feb 2021 including young and deaths",
+    "status": "accepted"
+  },
+  {
+    "query": "identity as a Man-Eater SPECIAL NOTE . In case the reply is ready its not necessary to wait for 30 days information disposal to speed up the process of disposal of information",
+    "status": "accepted"
+  },
+  {
+    "query": "2. The ICMBAs were proposed to be community reserves. What steps have been taken after 2014.",
+    "status": "accepted"
+  },
+  {
+    "query": "3) Question paper of written exam of all the scientific positions (Scientist level recruitment as well as technical assistants) conducted so far in last 30 years. 4)Question papers of all the courses of all the semester examinations of all the M.Sc. ",
+    "status": "accepted"
+  },
+  {
+    "query": "=T::ij~~q::Tr'11 ~ $'i!11\\'1, ~ \";f0- 18 , -'-'\\3ct\"I=-'i\\!']\"r:\"rT\"o\"r:\".T1;S fCt;:r- 248001 1- 3TI% ~ ~ ~FcHCPC1 ~ cfi JOj\\cv<:iICP14~I\"\"\"IFc1 ~ fClro\"lll crt 2010 x=r Clctl=!11 Fcrlolll crt TICf) ~ 4G11l=! 3tR ~ 1(Y<01iCf)1 c#r ~ c#r \\OIl=If!UId m",
+    "status": "accepted"
+  },
+  {
+    "query": "Information Furnished 1. Certified copy of designations, Pay The Assessment Promotion of fixation for Assessment Promotion technical group employees are of Technical Group from Financial governed under Flexible Year 2010 to present Finance Year Compl",
+    "status": "accepted"
+  },
+  {
+    "query": "2. Mitigation measure study and report in Tinaighat-Castlerock-Caranzol Railway doubling of South Western Railways-Karnataka 3. Financial assistance received for the study and report 4. Timeline of the study 1 of 1 13-01-2021, 10:01 am",
+    "status": "accepted"
+  },
+  {
+    "query": "elephants and other schedule -I category of animals in Thano forest range, Dehradun 2. Copy of report on study conducted by Wildlife Institute of India on Kandi Road, Corbet park Regards 1 of 1 19-01-2021, 09:58 am",
+    "status": "accepted"
+  },
+  {
+    "query": "Subject: mitigation measure study report 1.Termsof Reference given to WII by Standing committee of National Board for wildlife to conduct the mitigation measure study for the project. 2. Financialassistance received for the study and report",
+    "status": "accepted"
+  },
+  {
+    "query": "Please provide following information : A. Have any action plan been prepared by Wild Life Institute of India as ordered by the Hon. National Green Tribunal Principal Bench, New Delhi O.A. 385/2019 regarding Great Indian Bustard Conservation? B. If an",
+    "status": "accepted"
+  },
+  {
+    "query": "are available. All documents with spending details shoud be available for public. 1 of 1 01-02-2021, 09:59 am",
+    "status": "accepted"
+  },
+  {
+    "query": "dated 24.08.2020, 22.10.2020, 06.11.2020, 24.11.2020, 15.12.2020, मांगी): 31.12.2020 and 18.01.2021 of undersigned. Kindly provide the following information regarding above referred subject and reference under para (i), (ii) and (iii) under RTI Act 2",
+    "status": "accepted"
+  },
+  {
+    "query": "Kindly provide the following information regarding above referred मांगी): subject and reference under para (i) and (ii) under RTI Act 2005 : (1) Details regarding",
+    "status": "accepted"
+  },
+  {
+    "query": "signed between WII and sponsoring agency of NRCD -WII Project- मांगी): Assessment of the Ecological Status of select Indian rivers for Conservation Planning regarding award of project to WII. (3) Certified photocopy of details of head wise and year w",
+    "status": "accepted"
+  },
+  {
+    "query": "Name, Year formed) 2. Kindly provide the Biggest and lowest (Area Wise) National park in India. 1 of 1 02-02-2021, 09:57 am",
+    "status": "accepted"
+  },
+  {
+    "query": "2. What are the measures taken for protecting those endangered animals? 3. How many white tigers and white lions exist in India? 1 of 1 08-02-2021, 05:14 pm",
+    "status": "accepted"
+  },
+  {
+    "query": "minutes for Wildlife Institute of India to hold consultations with power companies? 2. If yes, please share the documents. 1 of 1 08-02-2021, 05:16 pm",
+    "status": "accepted"
+  },
+  {
+    "query": "information regarding Aniruddha Majumdar but i have not got any information about my RTI application. pls find attached documents regarding RTI application. 1 of 1 08-02-2021, 05:18 pm",
+    "status": "accepted"
+  },
+  {
+    "query": "3. Certified copy of lists of all Human-Animal conflicts occurred in Nagaon Forest Division, Assam with the location of all such incidences. Also, provide details of compensation provided in all such cases. 4. Certified copy of Nagaon Forest Division",
+    "status": "accepted"
+  },
+  {
+    "query": "2. Research Analysis available for animals being man eater or non man eater 3. Any scientific report/Thesis available for any animal being a Man Eater In case the reply is ready its not necessary to wait for 30 days information disposal to speed up t",
+    "status": "accepted"
+  },
+  {
+    "query": "RTI Appeal Details https://www.rtionline.gov.in/RTIMIS/AA/appealDetails.php?reg=R2... RTI APPEAL DETAILS (आरटीआई अपील िववरण) Name (नाम) : M D Gupta Gender (िलंग) : Male Address (पता) : 8/11, Kaulagarh RoadAnand Vihar, Dehra DunUttarakhand",
+    "status": "accepted"
+  },
+  {
+    "query": ". Therefore, it is requested that the requisite information may kindly be sup-plieddirectly to the applicant within the stipulated time as provide under",
+    "status": "accepted"
+  },
+  {
+    "query": "by the authority and also which are under special watch guard considering future threat to them. 4 Is there any recent study regarding the behavioral change in any of the wildlife species ever since being recoded. 5 How much land area is under the pu",
+    "status": "accepted"
+  },
+  {
+    "query": "Chandigarh Administration. Vide my letter dated 14.08.2021, I had asked to intimate the present position of my application for deputation appointment in Wildlife Institute of India. I have not received any intimation about the position of my applicat",
+    "status": "accepted"
+  },
+  {
+    "query": "1. State Wise List for Seized Confiscated Wild Animals Article(Skin, rug, nails, canine etc) submitted for Scientific DNA Analysis Testing before the WII Between 01.01.2018 - 06.10.2021",
+    "status": "accepted"
+  },
+  {
+    "query": "does not fall within the restrictions contained in Section 8 and 9 of the RTIAct, 2005 and to the best of my knowledge it pertains to your office. Date & Place: fv1 p\"..J ,4t...I Signa Applicant 04 tJt.I )1. '\" : I..",
+    "status": "rejected"
+  },
+  {
+    "query": "for point no. 2-4 Original RTI Text : I have attached RTI questionnaire. Please do the needful.",
+    "status": "accepted"
+  },
+  {
+    "query": "If information is already available/not available CPIO doesnt require to wait for 30 days as per RTI Act 2005",
+    "status": "accepted"
+  },
+  {
+    "query": "1)bytheWildlifeInstitute of India,Dehradun: . (a) Datesofthepastvisitsbythe concernedauthorities (Director/concernedHoD)ofWII tothe sanctuaryreg . revisionoftheManagement Plan forthenextperiodof , tenyears(2021-22to2030-31) , , (b) Name ofthe concern",
+    "status": "accepted"
+  },
+  {
+    "query": "0-1, (1st Floor), Kailash Colony, New Oelhi-11 0048 Tels: 4163 1414, 4163 1515, 4140 3685(R), mail: majithia05@gmail.com Sub.: Information regarding designation of the Scientific Authority under the CITESunder",
+    "status": "accepted"
+  },
+  {
+    "query": "~-~P-B--l-:8~€h-afidrabanr,~-~--- . - .. j .. Sub : Information Under RTI Act 2005. Under RTI Act please provide the certified copy of \"the Bio-diversity Assessment Report in Hasdev Aranya Cold Fields / Landscape made by WH.",
+    "status": "accepted"
+  },
+  {
+    "query": "3) Furnished the copy Feasibility Study Report of Realignment of Railway track Northern periphery of Deepor Beel from km 163 to km 172 Suggested by the Wildlife Institute of India. 4) Furnished a copy of Study Report to Assess the impact of power lin",
+    "status": "accepted"
+  },
+  {
+    "query": "groups in the Hasdeo Arany coal field Chhattisgarh, report prepared/made by wild life institute of India, Dehradun",
+    "status": "accepted"
+  },
+  {
+    "query": "2. What is the current count of elephants in whole state of rajasthan and jaipur region particularly. 1. What is the total count of elephants in past 3 years in the whole state of rajasthan and also in jaipur region particularly. Original RTI Text : ",
+    "status": "accepted"
+  },
+  {
+    "query": "please give complete details 3. How many posts have been filled by ENVIROMENT FOREST AND CLIMATE CHANGES 4. By when will be vacancies filled.",
+    "status": "accepted"
+  },
+  {
+    "query": "CENTRAL PAY COMMISSION, PLEASE PROVIDE THE ARRIER RETIREMENT BENEFTIS PAID (ARREARS TOWARDS GRATUITY, EL ENCASHMENT AND CPF) IN REGARDS TO IMPLEMENTATION OF 7TH CENTRAL PAY COMMISSION RECOMENDATION TO ANY RETIRED SCIENTIFIC STAFF WHO RETIRED DURING T",
+    "status": "rejected"
+  },
+  {
+    "query": "RTI Details https://www.rtionline.gov.in/RTIMIS/NODAL/RTIDetails.php?reg=T... Registration No. : WLIOI/R/E/21/00076 Date of Receipt : 13/12/2021 Type of Receipt : Online Receipt Language of Request : English Address : T-3/202, Sushant Estate, Sector ",
+    "status": "rejected"
+  },
+  {
+    "query": "RTI Details https://www.rtionline.gov.in/RTIMIS/NODAL/RTIDetails.php?reg=Y... Registration No. : WLIOI/R/E/21/00077 Date of Receipt : 13/12/2021 Type of Receipt : Online Receipt Language of Request : English Address : T-3/202, Sushant Estate, Sector ",
+    "status": "rejected"
+  },
+  {
+    "query": "RTI Details https://www.rtionline.gov.in/RTIMIS/NODAL/RTIDetails.php?reg=c... Registration No. : WLIOI/R/E/21/00078 Date of Receipt : 14/12/2021 Type of Receipt : Online Receipt Language of Request : English Address : T-3/202, Sushant Estate, Sector ",
+    "status": "rejected"
+  },
+  {
+    "query": "species under the Wildlife Protection Act 1972? F. Whether morphology is used as a method of identification of species under the Wildlife Protection Act 1972? G. Whether DNA Testing is used as a method of identification of species under the Wildlife ",
+    "status": "rejected"
+  },
+  {
+    "query": "and the Uttar Pradesh government/PWD regarding Indo-Nepal road. 2. Please provide the copies of the assessment done by WII of the Indo- Nepal/Indo-Bhutan border roads passing through Assam.",
+    "status": "accepted"
+  },
+  {
+    "query": "avifauna. 2. Provide me the copy of the above mentioned detailed study report carried out by the Wildlife Institute of India (WII) to ascertain the impact of the power line passing through Deepor Beel, Assam to the avifauna. 3. The information may be",
+    "status": "accepted"
+  },
+  {
+    "query": "2. Provide me the copy of all reports / suggestions made by Wildlife Institute of India to Government of Assam / Assam Forest Department w.r.t Mitigation measures to avoid train-elephant collision. 3. The information may be provided by email at rohit",
+    "status": "accepted"
+  },
+  {
+    "query": "approval from the government of Ladakh to WII regarding rationalisation of Protected Area boundary in the UT. 2. Please provide the copies of the studies done for this project by WII.",
+    "status": "accepted"
+  },
+  {
+    "query": "1) A copy of Official -Memorandum (OM) toward constitution of expert committee. (2) Provide a copy of Feasibility Report of the constituted expert committee along- with annexure’s or opinion of other expert’s of the sector, if any. Please provide sol",
+    "status": "accepted"
+  },
+  {
+    "query": "2. Certified photocopy of pension payment order (PPO) issued in respect of Sh. Arun Kumar Dubey on his superannuation on dated 30.06.2021. 3. Certified photocopy of all pages of noting side of file related with calculation and approval of competent a",
+    "status": "rejected"
+  },
+  {
+    "query": "Forest and Climate Change and the Gujarat state government in creating the Lion Project. Please provide all documents and correspondences between the Wildlife Institute of India and the Ministry of Environment, Forest and Climate Change and Gujarat s",
+    "status": "accepted"
+  },
+  {
+    "query": "2. Furnish the details maps and status of Itanagar Wildlife sanctuary . 3. Furnish whether Itanagar Wildlife sanctuary is safe or encroached..",
+    "status": "accepted"
+  },
+  {
+    "query": "directed a report to be prepared on the issue of forest land diversion in a tiger corridor for diamond mining in Buxawaha forest, Madhya Pradesh by Rio Tinto. Wildlife Institute of India was part of the committee which studied the issue and created a",
+    "status": "accepted"
+  },
+  {
+    "query": "Satyashodhak Samiti set up on those complaints on 16 June 2021 at Mukutban. This information should be attested with RTI logo and this information should be in computerized form or scanned and given in PDF format to my email id.udakwar@gmail.com.",
+    "status": "accepted"
+  },
+  {
+    "query": "1. Details are requested for the funds allocated to Wildlife Institute of India for Radio Collar Project for the Current 5 Years A Utilisation Certificate for the above said period B. Audit Report for the period of above-said period May you kindly co",
+    "status": "accepted"
+  },
+  {
+    "query": "undergrounding and bird diverter installation in Thar, Jaisalmer. Data used for identification of Critical GIB Habitat/Priority GIB Habitat Area GIB Potential Area and Additional Important GIB Areas shown in map. Also provide information /data record",
+    "status": "rejected"
+  },
+  {
+    "query": "performing Ballistic Test for the Weapons used for hunting these Animals as per List of 213 Animals- YES/NO 2A. If Yes, May kindly furnish the copies . 3. Whether Requests received before WII Autonomous Body for performing Ante Mortem for Confirming ",
+    "status": "accepted"
+  },
+  {
+    "query": "performing Ballistic Test for the Weapons used for hunting these Animals - YES/NO 2A. If Yes, May kindly furnish the copies. 3. Whether Requests received before WII Autonomous Body for performing Ante Mortem for Confirming and Identification of Anima",
+    "status": "accepted"
+  },
+  {
+    "query": "beaches of the Great Nicobar Island.WII.30pp",
+    "status": "accepted"
+  },
+  {
+    "query": "I hereby inform you that following formalities have been compiled by me. 1. I have deposited the requisite fee of Rs 10 by online 2. I need the copies of all related reports 3. That I am Citizen of India, and I am asking the information as Citizen If",
+    "status": "accepted"
+  },
+  {
+    "query": "The Central Public Information Officer) CPIO) Subject: Request for information IDS6(1) ofthe RTI Act 2005 Sanctuary that is a part of the Gautam Buddha Nagar Forest Division. I have enclosed an Indian Postal Order No. 51F 927723 for Rs.l 0 as RTI fee",
+    "status": "accepted"
+  },
+  {
+    "query": "Please find the attached scan file Original RTI Text : Please find the attached scan file",
+    "status": "accepted"
+  },
+  {
+    "query": "RTI Details https://www.rtionline.gov.in/RTIMIS/NODAL/RTIDetails.php?reg=... Registration No. : WLIOI/R/E/21/00055 Date of Receipt : 07/08/2021 Type of Receipt : Online Receipt Language of Request : English H.no. 9, Neelkanth Society,, Engola Road, H",
+    "status": "accepted"
+  },
+  {
+    "query": ", I am a citizen of India. I may kindly be provided following documents/ information pertaining to the Wildlife Institute of India under RTIAct, 2005: 1. There are 14 Scientific Positions in the Institute for IFS officers to be filled up by deputatio",
+    "status": "accepted"
+  },
+  {
+    "query": ", I am a citizen of India. I may kindly be provided following documents/ information pertaining to the Wildlife Institute of India under RTIAct, 2005: 1. Copy of the Memorandum of Association and Rules and Regulations including Bye laws ofthe Wildlif",
+    "status": "accepted"
+  },
+  {
+    "query": ", :\" .' . I am a citizen of India. may kindly be provided following documents/ information pertaining to the Wildlife Institute of India, Dehradun under RTIAct, 2005: 1. Copy ofthe following Recruitment Rules applicable inthe Wildlife Institute of In",
+    "status": "accepted"
+  },
+  {
+    "query": "Sub :- Information Under RTI Act 2005. Applicant named Nitin Singhvi wrote you a letter No. LTG 65/2019/Group dated 09.09.2019. The Subject of the letter was- Request to examine the issues and worries before translocating 5Female Wild Buffaloes for b",
+    "status": "accepted"
+  },
+  {
+    "query": "~ ~ ~ ~ ~ ~-W ~ lS»blUbtol ~ ~JJ1 ilh_-Y ?ILI?I!U-I?I ~ (S-?I?'k j(t?ILl'lt ~I ?l.et bl? ~dI-? et@I-?'-[)1-? ~I B8-?1 ?'e I ~ Ull?Jcc-l.bel ~ ltillWll ?I--?trlP _ill-GlJe.'",
+    "status": "accepted"
+  },
+  {
+    "query": "does not fall within the restrictions contained in ection 8 and 9 of the RT!Act, 2005 and to the best of my knowledge it pertains to your office. . -4d- 19 cJ.O l.'f f\" Date & Plac#.Manali Signature of Applicant",
+    "status": "accepted"
+  },
+  {
+    "query": "The information required under RTI act 2005 is attached as Annexure-I",
+    "status": "accepted"
+  },
+  {
+    "query": "4. Copy of the policy, recruitment rules/ regulations and bye-laws in respect of the contractual appointments against all posts, including under the Projects (Grant-in-Aid and Externally Funded) in the Wildlife Institute of India. 5. Copy of offer of",
+    "status": "accepted"
+  },
+  {
+    "query": "send me the financial statements( income and expenditure account, balance sheet, receipt, and payment account) of the institution for the year 2000-01, 2001-02, 2019-20.",
+    "status": "accepted"
+  },
+  {
+    "query": "will be kept, what they will be fed, timelines for rehabilitation/ release and safety protocols in case of diseases.",
+    "status": "accepted"
+  },
+  {
+    "query": "Post applied- senior biologist, research biologist, project follow. Advertisement no.-: YVJ/WII/T. CELL/AITE 2021-22 Candidate detail-: Name - MOHIT Mobile no. - 8708040443 Pin code- 126116 Attached-: proof of online submitted form",
+    "status": "rejected"
+  },
+  {
+    "query": "tiger in 2021 3. Number of tigers died in poaching and road accidents in the year 2021. 4. Population of tiger in India as of September 2021. Which State has largest population of tigers in India.",
+    "status": "accepted"
+  },
+  {
+    "query": "In view of the above mentioned facts and circumstances, kindly provide the following information to the applicant under section 06 of the",
+    "status": "accepted"
+  },
+  {
+    "query": "WLIOI/R/E/21/00056 DATED 26.08.2021. The copies of the notings and documents /correspondence on this issue may be provided.",
+    "status": "rejected"
+  },
+  {
+    "query": "DATED 26.08.2021. A copy of the same may be provided to me under RTI Act.",
+    "status": "rejected"
+  },
+  {
+    "query": "DATED 26.08.2021. A copy of the same may be provided under the RTI Act.",
+    "status": "rejected"
+  },
+  {
+    "query": "under RTI Reply 1. What isthe ratio oftigers,lions elephant allthe animals reptiles and birds presentand getting No information extinct iwant allthe informationwith data available. Herbivores,Carnivores, Omnivores iwant every single informationwith f",
+    "status": "accepted"
+  },
+  {
+    "query": "Assam. 2) Copies of all communication with the Assam government and the Ministry of Environment and Forest, Delhi regarding these two projects.",
+    "status": "accepted"
+  },
+  {
+    "query": "ttlh iJtll~ ?71?Y1 t!J0-6~t09&l60t'66~6ZZ&ll~ b::tl?It:······························· £I!:I. ~ ~/PCI?!!JL?! t'''')W?I ~ ~ ~I -RI.)~1at.1 trlt::I. P.PI rtP 21ml !ZQ' CI ~ .C£n2. fIJ.II b} ~ PI }InI@ ?;r ~ !t(t trlt::I.",
+    "status": "accepted"
+  },
+  {
+    "query": "1.t::l.i13J8. tL?1 1l ill tL?1 8 16-11-l0lI 1131H.b.J(I. 11 Q<l £Wl1±l ll.1.t::l.i13J8. tL?1 ill tL?1 6 l0-11-l0l1 i13J8. Q<l £Wl1±l ll.1.t::l.i13J8. tL?1 11 ?!CI'p>tct.f »llP(j(l tL? iWJ.tUtL rlltlI cf; qw:f¢df3ti cf; &NT \"5fR-\"5fR \"QtTR ctT Cfll I ",
+    "status": "accepted"
+  },
+  {
+    "query": "Microscopy Method in the past 5 years? 3. Total number of tests conducted by your Institute for identification of species under the Wildlife Protection Act, 1972 through DNA Testing in the past 5 years? 4. List of Equipment that your Institute has fo",
+    "status": "accepted"
+  },
+  {
+    "query": ")~l.pel ~ ~ ~ :2OOS ~ B..w. 9 )~( ~ ~...pt!P ~I~?e ~ ~ ltl.fUb( ~. ~ ?lli..&1 - £I\\h ~ it0-llbJ?l ) !:}II- DJCl-?JZlc:2( :(. illl .b.lli/-¥-~' ~ .JQ:lli. ill - ~69' hl ~ ~1lli! ?LPC1ltl~' ~ ?lPC1ltl~ )h'iI.'( 0-IHPCI~ ~ -?W- ~ ~I j>:nweJ;l0!Up!e@8we!",
+    "status": "accepted"
+  },
+  {
+    "query": "under RTI Reply 1. I want to inquire about the Tiger Project recruitment that came on Aug 2021. They said that they are going to hire 74 Project Personnel for AITE Project, MSTriPES, RTI Application rejected as no Tiger Cell and other Projects. on wh",
+    "status": "accepted"
+  },
+  {
+    "query": "under RTI Reply 1.Informationmay kindly be consideredto Dr. Parag Nigam, Scientist-F dispose via email or online method. isthe servingVeterinarian in Wildife Institute of India, 2. ListofVeterinarians Currently Servingl Dehradun assisting inWildlife ",
+    "status": "accepted"
+  },
+  {
+    "query": "1.f I1? R!i >lP...t.1J...J PP<-U'$I £1 P<I lI . DI . hillJ",
+    "status": "accepted"
+  },
+  {
+    "query": "~ ~ ~ ~ ;(OOS ~ ~ ~ ~ iI.~~ ~ 11lJ@p £.£l ~ ~ ~ ~i ~!llbP.fi!.l22Jl.: .MII/vaw/;(01S-19/071 )h2- VSSIS~VN~ D~Va~ _ I' ~ ~ ~ ~ iIlh:I. ~ ~ ~)h2- VSSIS~VN~ D~Va~ - llId ;(' .£l!.:E.~ lW~ ~ .b1li .£lli. ~ ~ ~",
+    "status": "accepted"
+  },
+  {
+    "query": "under RTI Reply 1. On what scientific basis does Wildlife Institute of India feel that the heavily mined areas of Bansi Paharpur in Bharatpur district of Rajasthan has suffered ecological loss and the severity of the damage does not appear to be rest",
+    "status": "accepted"
+  },
+  {
+    "query": "under RTI Reply 1. What are the job titles (or positions) related to teaching and research in the Wildlife Institute of India (WII), Dehradun? (Job titles like Scientists, Research officers, but not limited to them) 2. How many SC/ST/OBC candidates h",
+    "status": "accepted"
+  },
+  {
+    "query": "Subject: TA/DA Rules for Contractual Employees - reg. The competent authority is requested to provide: a) Soft-copy of rules, regulations and procedures related to Travel allowance (TA)and Dearness Allowance (DA) provided to contractual employees",
+    "status": "accepted"
+  },
+  {
+    "query": "Copies of research outputs, reports of program/projects, schemes related to management of invasive plant species produced in the last 5 years Details of funds received and utilized by the WII for research and management of invasive plant species in t",
+    "status": "accepted"
+  },
+  {
+    "query": "The Central Public Information Officer Sub:- Appliation f&dnformation u/s 6.& 7ofthe Rll Act 2005 forRs.lOasRTIfee.ThisRTIapplication ismade inpublic interest. Kindly provide the objective information requested within 30 days inthe applicable common ",
+    "status": "accepted"
+  },
+  {
+    "query": "under RTI Reply J How many cases are currentlypending Total 478 cases are pending atthe Forensiccell, whose reports upto 07.03.2022. 258 cases have not been sent? Howmany of are pendingfrom 01.03.2020. them have been receivedsince March to 07.03.2022",
+    "status": "accepted"
+  },
+  {
+    "query": "under RTI Reply 1) Providelistof namesof contractual personnelengagedinvariousprojectsbyWIItowho fellowships havenotbeenpaidfor variousreasonsfor anyduration,from 1st Nov2021 Nil to31stJan2022. 2) Nameof projectsinwhichfellowshipsor monthlyemoluments",
+    "status": "accepted"
+  },
+  {
+    "query": "basis? 4)What accommodation facilities are available for women researchers (not faculty) with family or children to reside on campus? What is the strength of those facilities? 5)Have there been any explicit steps taken by WII to facilitate women rese",
+    "status": "rejected"
+  },
+  {
+    "query": "under RTI Reply 1. Pleaseprovide a list of pendingcases atthe Total 478 cases are ForensicCell. Please mentionthe numberof pending upto 07.03.2022. cases received since March2020 that are 258 cases are pendingfrom pending. 01.03.2020 to 07.03.2022. 2",
+    "status": "accepted"
+  },
+  {
+    "query": "under RTI Reply 1.Pleaseprovidethe listof namesofcontractualpersonnelengagedinvarious projectsby WIItowhofellowships havenotbeenpaidforvariousreasonsfor anyduration,from 1st Nov 2021to31stJan2022. 2.Pleaseprovidethe listof projectsinwhichfellowshipso",
+    "status": "accepted"
+  },
+  {
+    "query": "1.Qi)J.j- lt{t?..J .iJr I ,qb?!I £tl?4l £b?b ll ?Y-l1?tI Sl?b8f.c)J.j elol)J.j1 lt:lel?:J ?4-l1U1 lliJ!. l j;lp.c? V:?l9R £)J.j elol)J.j1 p.c-lI ?ll\"l)J.jl I foS l«jQ<o;] flnl\"fI !t!. k'\"U>Y f11\"fP' !t!I. £b?!lel .£illll. w. e.c.J¥ e.c}I?IJ I ?4b?lJ ",
+    "status": "accepted"
+  },
+  {
+    "query": "of the same, MoEFCC submitted its report vide letter dated 11.07.2019 to the NGT. The Applicant herein humbly requests to seek Annexure 10a and Annexure 10b, en",
+    "status": "accepted"
+  },
+  {
+    "query": "1. Action Taken Report/ File Notings 2. Current Status as on 11.05.2021 Print Save Close https://rtionline.gov.in/RTIMIS/NODAL/RTIDetails.php?reg OXQzRU9STERwdHdLSjdpUm0wZ3FqQWxFd0J5M0JYQ0xHa0M4YWpK… 1/1",
+    "status": "accepted"
+  },
+  {
+    "query": "ACTION HISTORY OF RTI REQUEST No.WLIOI/R/E/21/00037 Kindly requested to furnish information pertaining to Grievance Taken Report/ File Notings 2. Current Status as on 11.05.2021 Reply of Application kindly see the attached cover letter",
+    "status": "accepted"
+  },
+  {
+    "query": "conducted by the WII on leatherback turtles of Andaman and Nicobar Islands. List of scientific collaboration of WII with other Governmental or non-Governmental institutions/organisations to study leatherback turtles of Andaman and Nicobar Islands.",
+    "status": "accepted"
+  },
+  {
+    "query": "information: 1. Expenditure Details for the Funds allocated for Radio Collar for the Current 5 Years",
+    "status": "accepted"
+  },
+  {
+    "query": "and reference under para (i) under RTI Act 2005 : (1) Certified photocopy of details of all sanctioned posts containing name of post, required essential and desirable educational qualification, age, work description and total consolidated emoluments ",
+    "status": "accepted"
+  },
+  {
+    "query": "What is the status of the declaration? What steps have been taken in this direction? Provide official documents showing the same. The ICMBA report published by ENVIS has been attached for your reference. Original RTI Text : Provide the following info",
+    "status": "accepted"
+  },
+  {
+    "query": "2,3, 4, 5 & 7 under the RTI Act. Original RTI Text : I would request the concerned authority to provide me with the following information as per the",
+    "status": "accepted"
+  },
+  {
+    "query": "How many such microscopes do you have in your lab? मांगी): 2) Are you using DNA techniques for the identification of species? How many DNA analyses were done during the last 03 years? 3) Who studies/analyses such samples? What are their expertise, qu",
+    "status": "accepted"
+  },
+  {
+    "query": "1. Certified photocopies of Debit side written all pages of cash मांगी): book maintained for Grant-in -Aid account of Wildlife Institute Of India, Dehra Dun from date 01.03.2020 to 25.03.2020.",
+    "status": "accepted"
+  },
+  {
+    "query": "2. Certified copies of the management/conservation guidelines for मांगी): any other habitats of these species 3. Certified copies of the reports or studies conducted to derive conservation status and habitat management guidelines for these species. 4",
+    "status": "accepted"
+  },
+  {
+    "query": "2. If Yes- may furnish Scientific Report confirming Wild Animals identity as a Man-Eater SPECIAL NOTE . In case the reply is ready its not necessary to wait for 30 days information disposal to speed up the process of disposal of information",
+    "status": "accepted"
+  },
+  {
+    "query": "1.l; itlh t@1 &:JlJ. . . .t:I&:11 B ill C:lt:1lh:1 I \". :- &:JlJ. n.n2 .e:lb.tt1.t:I&:11 B &:JlJ. ?!Jl -tJI.hl .lliGl-±lla:l .e:lb.tt1.t:l&:11l1- ill .)£I..J I :1J 'i , .\". : \" !I!J k1h.\".....' '.' \" rbiLl...,o / ULI. y.$O ( i. . ?t..iJu. !I!.J osOSO",
+    "status": "accepted"
+  },
+  {
+    "query": "2005 : (1) Certified photocopy of documents containing approval of competent authority regarding discontinuation of services of undersigned as Section Officer (Admn.) in Wildlife Institute of India, Chandrabani, Dehra Dun w.e.f. 01.04.2021. (2) Certi",
+    "status": "accepted"
+  },
+  {
+    "query": "2) Certified photocopy of work done report of Sh. Sewa Ram Sharma for his contractual engagement period w.e.f. 02.03.2020 to 01.03.2021. (3) Certified photocopy of evaluation report of work done by Sh. Sewa Ram Sharma during 02.03.2020 to 01.03.2021 ",
+    "status": "accepted"
+  },
+  {
+    "query": "Dun related with fixation of pay after Implementation of Recruitment and Promotion Rules for Administrative/ Finance Post -2019. (2) Certified photocopy of all noting side and Correspondence side pages of file of Sh. Arun Kumar Dubey, Internal Audit ",
+    "status": "accepted"
+  },
+  {
+    "query": "commencement of Phase - II of project to 31.03.2021. 2. Certified photocopy of Utilization Certificate(s) sent to the sponsoring agency or concerned Ministry/Department time to time in respect of funds received for WII-NMCG Project - Phase - II from ",
+    "status": "accepted"
+  },
+  {
+    "query": "(cid:0)(cid:2)(cid:3)(cid:2)(cid:4)(cid:5)(cid:4)(cid:6) (cid:7)(cid:8)(cid:9)(cid:10)(cid:11)(cid:12)(cid:13)(cid:14)(cid:15)(cid:16)(cid:17) 7ABCDEFGECHI(cid:10)JHK(cid:10)LMNOPOQRQSQTUQVVVWT >GEA(cid:10)HX(cid:10)7AYACZE(cid:10)LV[QV\\QTVTU 8]ZA(ci",
+    "status": "accepted"
+  },
+  {
+    "query": "4. Certified photocopy of Division Bench judgment dated 02.09.2019 of Honble High Court of Uttarakhand , Nainital in Special Appeal No. 826 of 2019 in case of Sh. A.K. Dubey V/S Wildlife Institute of India and others. 5. Certified photocopy of consti",
+    "status": "accepted"
+  },
+  {
+    "query": "1. Certified photocopies of all noting side and Correspondence side pages of File No. A/2-30/2004-WII (Part-IV) related with details of residential quarters in Block - 1 and Block - 3 of Wildlife Institute of India, Chandrabani, Dehra Dun.",
+    "status": "accepted"
+  },
+  {
+    "query": "1. Certified photocopy of office order No. File No. J-24037/1/2019-NRCD-II, dated 11th September 2020 issued to Wildlife Institute of India, Dehra Dun by Government of India, Ministry of Jal Shakti, Department of Water Resources, River Development an",
+    "status": "accepted"
+  },
+  {
+    "query": "t-II-?p!R pu7l?!yp ~18'h!-? ~-~8' ~~ ~ ~ ~ 09/Ol/lOll ~ \\fbJlPP ~l8 ~ ~ ~ ~ ~ ~if ~.~~. ill. k'~ ~ ~ l009 ~ lb..!lli ~ t:JJ.tji iliji ~ ~ ~ ~ ~ ~ !WL. ~ iliji Q t:JJ.tji iliji ~ \\fbVI>31 ~ P<-?P11jl iliji ~ Q!i.lliG'1 .tt. £11~?--IP<Pj ~ ~ ~ .w. ~.",
+    "status": "accepted"
+  },
+  {
+    "query": "by you has beencollectedfrom concernedauthority of the Instituteand the sameisattached asAnnexure-I. Ifyouarenot satisfied with the abovereply,youmayappeal to the Appellate Authorityof WildlifeInstituteofIndia, Dehradun. Thanking you, Yours faithfull",
+    "status": "accepted"
+  },
+  {
+    "query": "RTI APPEAL DETAILS (आरटीआई अपील िववरण) Appeal WLIOI/A/E/22/00010 21/12/2022 RTI Request WLIOI/R/E/22/00046 11/10/2022 Name (नाम) : Anu Gender (िलंग) : Male",
+    "status": "accepted"
+  },
+  {
+    "query": "under RTI Reply 1.Informationmay beconsideredto bedisposedvia electronic mode. 2. Between2006-02.04.2022 Noof Requests receivedfor conducting Post MortemonSchedule AnimalsfromWildlife SOS- Elephant Norequest has been received Conservation and Care Ce",
+    "status": "rejected"
+  },
+  {
+    "query": "Sub.: Request to provide records under RTIAct, 2005- reg. Ref.: No.WIl/RTI/CPIO/2022-23(Qtr-I)/10, dated 10 With respect to the subject and office response as cited above, following is submittedfor your urgentintervention:",
+    "status": "accepted"
+  },
+  {
+    "query": "Wildlife Institute of India. 2. Cost of the total studies conducted on Climate Change in Goa state for the same time period. 3. Terms of reference of EIA study titled ( Cumulative Environment Impact Assessment on wildlife habitat and ecological value",
+    "status": "accepted"
+  },
+  {
+    "query": "/260108/2021 and File No. 10/17/2021-IA.III in the Minutes of the 306th meeting of the Expert Appraisal Committee Infrastructure-I held on 22nd-23rd August, 2022.",
+    "status": "accepted"
+  },
+  {
+    "query": "inception to till date. 2. Certified copy of all notifications and advetsiment issued for the recruitment of each permanent post of scientists, officers, employees from inception to till date. 3. Separate list of selected and/or appointed permanent s",
+    "status": "accepted"
+  },
+  {
+    "query": "the Indian government is taking to protect them",
+    "status": "accepted"
+  },
+  {
+    "query": "vide point 1.06.2022 no.' ,2and 3vide vide Annexure 1 2. ITotal number of Vacant Post as on 01.06.2022 3. i.Details of Vacant Post under following categories as on 01.06.2022: i (a) Direct Recruitment (b) Promotional Posts 4. Derails '-of.,... p .- o",
+    "status": "accepted"
+  },
+  {
+    "query": "others who carried out the study / report prepared and submitted by WII pertaining to the proposal for Holistic Development of Great Nicobar. 4. Please provide minutes of meetings if any where the report prepared and submitted by WII pertaining to th",
+    "status": "accepted"
+  },
+  {
+    "query": "i) Conservation & Management Plan of Salt Water Crocodile (Crocodylus porosus) in Great Nicobar Island as mentioned in 3.10.2 of the referenced document. ii) Plan for conservation and long-term monitoring of sea turtles of the Nicobar Islands along w",
+    "status": "accepted"
+  },
+  {
+    "query": "byyou hasbeencollectedfrom concerned authorityofthe Institute (Appendix-I) and due to big size of reportsare being sent to you separately throuqh email. Ifyouare notsatisfiedwiththe above reply,you mayappealto theAppellate Authority ofWildlife Instit",
+    "status": "accepted"
+  },
+  {
+    "query": "The Central Public Information Officer, Subject :Application seeking information under Section 6 of the Right to Iam acitizen of India and Iam seeking the following information. 1. Please provide a copy of the report prepared and submitted by WII per",
+    "status": "accepted"
+  },
+  {
+    "query": "Subject: Financial proposals between WII and ANIIDCO Reference: Minutes of the 306th meeting of the Expert Appraisal Committee Infrastructure-I held on 22nd and 23rd August 2022 containing discussions on the IA/AN/NCP/260108/2021(PARIVESH) and File N",
+    "status": "accepted"
+  },
+  {
+    "query": "the project proposal IA/AN/NCP/260108/2021 and File No. 10/17/2021-IA.III. The letter seeks suggestions on the most suitable location for the International Container Transhipment Terminal (ICTT) proposed in Great Nicobar, Nicobar.",
+    "status": "accepted"
+  },
+  {
+    "query": "1) h2 hl 04tJ-PlJl h>:W -?bl- tll.fl. }tE.l. rlhI' hlli I .!: ' Ptl>1 ?1} -?bl- .£&..b2 hl 5'1t[l6H tlhlI j{?lrt} ? -' '-W- tlhlI 6' £1t.l if}04lfl .h2 tll.fI. ,tUiM tJ l?.-lrt b}t-1,t6H -W tI}' -?bl- i121k I 7' £1t.l tiW tJ l?.-lrt h2 tlhl b'' £1t.l",
+    "status": "accepted"
+  },
+  {
+    "query": "10 km of Protected Area / Eco Sensitive Zones? If yes, please issue to me the copy of the SOP/guidelines for Railway meant for their Trains and Elephant Corridors. Sir, have your ministry issued any notice, order to the Deptt. of Railway for movement",
+    "status": "accepted"
+  },
+  {
+    "query": "questions, the details of which are under the Wildlife Institute : of India, Dehradun, ACSIR-WII, PhD programme. Particulars of Information sought: (1) Please clarify eligibility and selection criteria for successful registration in ACSIR-WII, PhD Pr",
+    "status": "accepted"
+  },
+  {
+    "query": "authorities or devotees thereof, in declaring the temple complex as part of Wildlife Sanctuary/ National Park. Also provide the subsequent orders passed in regard to the aforesaid objections raised.",
+    "status": "accepted"
+  },
+  {
+    "query": "by you does not pertain to Wildlife Institute of India Dehradun. In this regard you may approach to Uttarakhand State Forest Department.. In case, you want to go for an appeal in connection with the information provided, you may appeal to the Appella",
+    "status": "accepted"
+  },
+  {
+    "query": "RTI application seeking official records and information regarding Pradyumna Sudhakar Chaoji's matter under RTI Act, 2005.",
+    "status": "accepted"
+  },
+  {
+    "query": "with sanction letter copies. Copies of GB dated 6.06.2017 and file मांगी): note order 16.06.2017 Date of implementation of MANAS Merit and Normal Assessment Scheme in WII Dehradun. Regards Ashok Kumar",
+    "status": "accepted"
+  },
+  {
+    "query": "Particulars of Information required in respect of Mr. Rajiv Kumar Mehta मांगी): 1. Date of his joining in Wildlife Institute of India (referred to as WII): 2. Sequence of his promotion/DPC/MACP during his entire career at WII starting from his joinin",
+    "status": "accepted"
+  },
+  {
+    "query": "Please provide kml of telemetry based tiger corridors of Vidarbha landscape, Maharashtra. मांगी):",
+    "status": "accepted"
+  },
+  {
+    "query": "3. Role and Responsibilities of Wildlife Institute of India in Wildlife मांगी): Protection Act 1972. 4. Details(Name, Designation,Official mpbile number and email ID for each employee) of Establishment or Current Staff in Regional Offices of MoEFCC 4",
+    "status": "accepted"
+  },
+  {
+    "query": "2.Please provide any research or studies that has made for protection and effect of wildlife in mining areas?",
+    "status": "accepted"
+  },
+  {
+    "query": "In view of the above, please provide the following information under section 6 of the",
+    "status": "accepted"
+  },
+  {
+    "query": "Full Application filed under Supporting Document section",
+    "status": "accepted"
+  },
+  {
+    "query": "Copy of above said letter sent through e mail on 14.09.2021 is attached with email proof. Please provide me the documents pertaining to the",
+    "status": "accepted"
+  },
+  {
+    "query": "Information pertaining to WII may be provided 1. DESIRED INFORMATION sought in regard to Grant Issued to Project Elephant from under Centrally Sponsored Scheme in designated bank account, SCANNED COPIES via email may be furnished. 2. Information is s",
+    "status": "accepted"
+  },
+  {
+    "query": "also pertains to Ministry of Environment, Forest and Climate Change Dear Team I need information regarding expenses of Govt officer working at grade A or above that and MLA and MP of all parties. Also need information about waste water treatment sche",
+    "status": "accepted"
+  },
+  {
+    "query": "3. f.'lkJ~R5Id ~ ~ <t>lllf<'lll ~ 1=Ji\"1ft ~ <f>T ~ ~lJf:- 1. \"If\"5 it f<p <t>lllf<'lll IGRC <t 3Tr<t~ q q?Jjq) ~ q WII/RSACIOl/2019 ~ 27/10/2020 <t tlO<f> -q ~ <t W'fi ~ <t \"f.'l\"ofm~ ~ 3lll-.ft-3lll-.ft ~ <t ~ ~ <nl f.'loflll1flR ~ ctn Grievances N",
+    "status": "accepted"
+  },
+  {
+    "query": "Provide the name of the Representative chosen by the Director, WII to represent this institution as Committee member of the Committee formed as per the mentioned Office Memorandum",
+    "status": "accepted"
+  },
+  {
+    "query": "2-What is the age criteria of the post? 3- When will these vacant posts be filled?",
+    "status": "accepted"
+  },
+  {
+    "query": "also pertains to WII Dear Team I need information regarding expenses of Govt officer working at grade A or above that and MLA and MP of all parties. Also need information about waste water treatment scheme execution of India in last 5 years Original ",
+    "status": "accepted"
+  },
+  {
+    "query": "Institution level across India in the subject matter of Wild Life protection or related from 01.01.2010 to 31.07.2022 along with details of amount of fund assisted by WII. 7. Total number of projects or Studies or Field surveys done by WII in Kerala ",
+    "status": "accepted"
+  },
+  {
+    "query": "Dehradun regarding the rationalisation of Changthang and Karakoram Wildlife Sanctuaries in the union territory of Ladakh.",
+    "status": "accepted"
+  },
+  {
+    "query": "under RTI ACT Sir MOEF&CC is requested to provide the information with regard to WII, NIFM, SACON, NMNH, SICOM and NCSCM during January 2022 to 31st August 2022 of Governing Council, General Body, Management Body etc. 1. Date of Governing Council, Ge",
+    "status": "accepted"
+  },
+  {
+    "query": "essential documents through India speed post and It has reached on time. Though I am having the educational qualifications as well as experience ironically my application was not shortlisted for interview. Therefore I am requesting the reason for rej",
+    "status": "accepted"
+  },
+  {
+    "query": "As I want to know how many National Parks, Wildlife Sanctuaries , Bio Sphere Reserves, Tiger Reserves are there in India as of 2022",
+    "status": "accepted"
+  },
+  {
+    "query": "1. Regrevision oftheearlierManagementPlan (2010'-11to 20'21-22)oftheOkhlaBird Sanctuary, GautamBudhNagar,Noida,U.P byWildlifeInstituteofIndia,Dehradun: (a) Date ofpublishedthe new/revisedManagementPlan by WII (b) Totalnumberofpages ofthe new/revisedM",
+    "status": "accepted"
+  },
+  {
+    "query": "1. How many permanent scientists, officers, employees have been appointed in the institute since inception. Details of all appointed permanent scientists, officers, employees including name, date of birth, permanent address, all educational qualifica",
+    "status": "accepted"
+  },
+  {
+    "query": "1- amount of salary sanctioned to thekedar per worker on ranges for outsourced workers. 2- how much amount of salary thekedar bound to give these workers. 3- amount of PF added per month. Kindly provide me these information. Thank you",
+    "status": "accepted"
+  },
+  {
+    "query": "Please share the full Synchronized elephant population estimation India 2017 report",
+    "status": "accepted"
+  },
+  {
+    "query": "CONDUCTED FOR PASHMINA/SHAHTOOSH SHAWLS TILL DATE ? 2 - HOW MANY REPORTS CAME OUT POSITIVE? HOW MANY CAME OUT NEGATIVE ? 3 - ANY CONTRADICTORY REPORTS ?",
+    "status": "accepted"
+  },
+  {
+    "query": "committee was formed over the Hubballi-Ankola project in Karnataka. Shivnarayan Rajpurohit 8467999277",
+    "status": "accepted"
+  },
+  {
+    "query": "of Dinosaur Fossil National Park and Omkareshwar National Park of मांगी): Madhya Pradesh, which seems to be varying at your website and MP forest dept website, that is creating a conflict of thought. Kindly resolve this confusion, for which I shall b",
+    "status": "accepted"
+  },
+  {
+    "query": "1 Kindly be please to dispose information via electronic : mode in consideration to environmental responsibility and to reduce carbon foot",
+    "status": "accepted"
+  },
+  {
+    "query": "Seeking disclosure of Information in reference to WLIOI/R/E/21/00037 dated 11.05.2021 Final",
+    "status": "accepted"
+  },
+  {
+    "query": "Seeking disclosure of Information in reference to RTI ID WLlOI/R/E/22/00026 dated 14/05/2022 Final",
+    "status": "accepted"
+  },
+  {
+    "query": "under RTI Reply 1.Informationmay kindly be consideredto bedisposedviaeoffice or electronic modeinconsiderationto environmental responsibilityandto reducegovt(s) portage and handlingfee. 2. Kindlyfurnish Service recordof Dr. Parag Underthe provisions ",
+    "status": "accepted"
+  },
+  {
+    "query": "Institute of Technology Churmura Ghari, Uttar Pradesh and from Agra Bear Rescue Facility 3. Kindly furnish Service record of all the scientist serving or have served with Wildlife Institute of India from 2009",
+    "status": "accepted"
+  },
+  {
+    "query": "under RTI Reply Informationsought inregardto captiveelephant between2009-05.04.2022 ortillthe disposal ofthis RTIwhichever maybethe latest. 2ATotal No/Count of of InspectionConductedby Noinformation availableand IVRIfor captive elephantfor the abovem",
+    "status": "accepted"
+  },
+  {
+    "query": "under RTI Reply 1. Response to information sought under See the attached Annexure-I. serial No. 1& 2 If you are not satisfied with the above reply, you may appeal to the Appenate Authority of Wildlife Institute of India, Dehradun. Thanking you, YO ai",
+    "status": "accepted"
+  },
+  {
+    "query": "under RTI Reply Seethe attached Annexure-1 1. Responseto informationsought under containing39 pagesfrom page No. 1to serial No.2A, 2B, 2C& 20. 39. 2. Responseto informationsought under Noinformation isavailable atWildlife serial No.2E. Instituteof In",
+    "status": "accepted"
+  },
+  {
+    "query": "under RTI Reply 1.with respecttothe SexualHarassmentofWomenatWorkplace(Prevention,Prohibition,and Redressal)ActorPOSHAct2013,pleaseprovidealistofsensitizationtrainingsessions organisedsofar. Pleaseprovidethe listofemployeeswhohaveundertakenthemandato",
+    "status": "accepted"
+  },
+  {
+    "query": "byyou hasbeencollectedfrom concernedauthority ofthe Institute andthe same isattached as Annexure-I. If you are not satisfied with the aforesaid reply, you may appeal to the Dean, FWS & Appellate Authority, Wildlife Institute of India, Post Box 18, Ch",
+    "status": "accepted"
+  },
+  {
+    "query": "byyou hasbeencollectedfrom concerned authorityofthe Institute and the same isattached as Annexure-I. If you are not satisfied with the aforesaid reply, you may appeal to the Dean, FWS & Appellate Authority, Wildlife Institute of India, Post Box 18, C",
+    "status": "accepted"
+  },
+  {
+    "query": "under RTI Reply 1. May kindly be please to furnish information via email or through effice. 2. Whether Elephants Genetics Samples for Gene Yes. Pool recieved from Delhi- Yes/No. 2A. IfYes- Date of receipt of samples before this The samples were recei",
+    "status": "accepted"
+  },
+  {
+    "query": "Sub.: Request to provide records under RTI Act, 2005 - reg, With respect to the subject as above, it is requested that Imay please bepfO~ all records/documents including note-sheet(s) of the File No,: AI2-1190-WII-V (1006=-97)\" The records of the abo",
+    "status": "accepted"
+  },
+  {
+    "query": "radio collaring oft igers, leopards and wolves in Maharashtra since 2010. 7)Please provide the list ofa ll members or students or employees or visiting members ofW II who could physically touch the radio collared tigers, leopards and wolves in the st",
+    "status": "accepted"
+  },
+  {
+    "query": "under RTI No MoU has been signed by Wildlife Kindly furnish the copy of MoU signed 1. Institute of India, Dehradun with Wildlife between Wildlife SoS and Wildlife Institute SoS. of India, Dehradun If you are not satisfied with the above reply, you ma",
+    "status": "accepted"
+  },
+  {
+    "query": "under RTI Reply 1. Response to your query No.1 Yes 2. Response to your query No.1 A SeetheattachedAnnexure-1 3. Response to your query No.2 Yes.TheInstitutehasreceivedgrantinaidfrom Ministryof Environment,Forest&ClimateChange,Govemment of India,New D",
+    "status": "accepted"
+  },
+  {
+    "query": "under RTI Reply 3. Incomplianceto MHA TheWildlife Instituteof India isanAutonoums body Circularkindly be pleaseto underthe Ministryof Environment, Forest&Climate furnish Oarpan10ofWildlife Changefully funded byGovernment of India.The Instituteof Indi",
+    "status": "accepted"
+  },
+  {
+    "query": "dated Mar 31, 2022, 9:34 PM copy en",
+    "status": "accepted"
+  },
+  {
+    "query": "RTI Details https://www.rtionline.gov.in/RTIMIS/NODAL/RTIDetails.php?reg=M... Registration No. : WLIOI/R/E/22/00027 Date of Receipt : 20/05/2022 Type of Receipt : Online Receipt Language of Request : English Address : Bharathidasan street, 10 5/9A, T",
+    "status": "accepted"
+  },
+  {
+    "query": "collecting Gene Pool or by way of Camera Traps. 2A. If Scientific method kindly furnish the Gene Pool DNA sample analysis used in Tiger Census 2B. Authenticity of Tiger Census captured through Camera Traps.",
+    "status": "accepted"
+  },
+  {
+    "query": "Botany Zoology Graduates to engage as Zoo keepers to management Zoos Zoological during any period till date 22.05.2022 -Yes/No 2A If Yes- Kidnly furnish the No of graudates recruited and their pay grade offered.",
+    "status": "accepted"
+  },
+  {
+    "query": "1. copy of Biodiversity study in the entire Hasdeo -Arand coalfield comprising of Tara, Parsa, Parsa East & Kanta Basan and Kente Extension coal blocks in Chhattisgarh. 2. Copy of Biodiversity assessment done by Wildlife Institute of India in Hasdeo ",
+    "status": "accepted"
+  },
+  {
+    "query": "~t!: ~ ~~ h.;t.~: nXXXXn ~~!bc 06/OS/ZOZZ .rt,' ~.llit.l.~11¥ '£IHPClfl ~~~~~~~11¥~ ~ ~ ~hT ~.llih ~ )vuUJiXnJJi-l( ~ ~ ~ ~ llli~I :fI.ill.'£f.lh~ '£IHPCI'Jl ~~~,~.w~~ ~ ~ zoos' ~~",
+    "status": "accepted"
+  },
+  {
+    "query": "1. Total number of Sanctioned Posts on 01.06.2022. I 2. Total number ofVacant Posts as on 01.06.2022. 3. Details ofVacant Posts under following categories as on 01.06.2022: a. Direct Recruitment b. Promotional Posts 4. Details ofposts lying vacant du",
+    "status": "accepted"
+  },
+  {
+    "query": "Sub.: Request to provide information under RTIAct, 2005 - reg. With respectto the subject as above, it isrequestedthat Imay please beprovided acopyofthe Agenda Notes andapproved Minutes ofthe 38 Meeting of the Finance Committee ofWIIheld on 17thMay,2",
+    "status": "accepted"
+  },
+  {
+    "query": "2 How many candidates have applied for??? 3 what is my result Name Dhananjay Ray Registration no. WII/TC/7100 Mob no. 8789893775",
+    "status": "accepted"
+  },
+  {
+    "query": "1. Dr. Bivash Pandav Scientist-G Dept. of Endangered Species Management Email: bivash.pandav@wii.gov.in Phone: 94120577152 2. Dr. Samrat Mondol Scientist- E Dept. of Willdife Forensics and Conservation Genetics Email: samrat@wii.gov.in Phone: 9456105",
+    "status": "accepted"
+  },
+  {
+    "query": "File No. WII/RTI/CPIO/2023-24/QTR-2/62 (Computer No. 222713) City Biodiversity Index, Bhopal 1015824/2023/TECH-WII City Biodiversity Index, Bhopal Generated from eOffice by BALJEET KAUR, FO(BK)-ADMIN, FINANCE OFFICER, WII on 19/09/2023 12:46 PM",
+    "status": "accepted"
+  },
+  {
+    "query": "1) Provide me the verified list of group A officers of Central Civil Services of age 40 & above from above mentioned subordinate/attached offices, who has undergone Annual Medical Examination along with Hospitals where they have done this examination",
+    "status": "accepted"
+  },
+  {
+    "query": "To Public Information Officer मांगी): Ministry of Environment Forests and Climate Change Jorbagh New Delhi Sir, Please provide the following information under Section 06 of the",
+    "status": "accepted"
+  },
+  {
+    "query": "5/26/23, 1:05 PM Letter :: Request Disposed Off Wildlife Institute of India, Dehradun I am to refer to your Request for Information under RTI Act 2005, received vide letter dated 10/05/2023 and to say that As per the response received from concerned ",
+    "status": "accepted"
+  },
+  {
+    "query": "5/26/23, 1:09 PM Letter :: Request Disposed Off Wildlife Institute of India, Dehradun I am to refer to your Request for Information under RTI Act 2005, received vide letter dated 10/05/2023 and to say that As per the response received from concerned ",
+    "status": "accepted"
+  },
+  {
+    "query": "5/26/23, 1:11 PM Letter :: Request Disposed Off Wildlife Institute of India, Dehradun 39, Riddhi Siddhi Apt, B K Road, Thakur Nagar I am to refer to your Request for Information under RTI Act 2005, received vide letter dated 12/05/2023",
+    "status": "accepted"
+  },
+  {
+    "query": "5/26/23, 1:02 PM Letter :: Request Disposed Off Wildlife Institute of India, Dehradun I am to refer to your Request for Information under RTI Act 2005, received vide letter dated 14/05/2023 and to say that As per the response received from concerned ",
+    "status": "accepted"
+  }
 ]

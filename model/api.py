@@ -1,45 +1,72 @@
 """
-RTI Rejection Prediction Model — REST API (Ollama Edition)
-===========================================================
-Uses your local Ollama model instead of any cloud API.
-No API key needed — runs 100% offline.
+RTI Rejection Prediction Model — REST API (Gemini + Local Fallback Edition)
+==========================================================================
+Uses Google Gemini API for fast, intelligent reasoning with automatic
+fallback to local Ollama and scikit-learn models.
 
 Setup:
-    1. Make sure Ollama is running  →  ollama serve
-    2. Pull a model if needed       →  ollama pull llama3
-    3. Install dependencies         →  pip install flask flask-cors requests scikit-learn numpy
-    4. Run this file                →  python api.py
+    1. Add GEMINI_API_KEY in .env (or run Ollama offline)
+    2. Install dependencies         →  pip install flask flask-cors requests scikit-learn numpy google-genai python-dotenv
+    3. Run this file                →  python api.py
 
 Endpoints:
-    GET  /health          → server status + ollama connection check
-    POST /analyze         → predict single RTI query
+    GET  /health          → server status + gemini / ollama connection check
+    POST /analyze         → predict single RTI query (Gemini -> Ollama -> Sklearn)
+    POST /analyze/gemini  → force Gemini analysis
+    POST /analyze/ollama  → force Ollama analysis
+    POST /analyze/sklearn → force sklearn model analysis
     POST /analyze/batch   → predict multiple queries
     POST /retrain         → retrain the sklearn model
     GET  /models          → list available ollama models
+    POST /api/generate_draft → fast insights and legal draft generation
+    POST /chat            → intelligent legal RTI assistant chat
 """
 
 import os
+import sys
+
+# Ensure UTF-8 output on Windows consoles to prevent charmap errors
+if hasattr(sys.stdout, "reconfigure"):
+    try:
+        sys.stdout.reconfigure(encoding="utf-8")
+        sys.stderr.reconfigure(encoding="utf-8")
+    except Exception:
+        pass
+
 import json
 import re
 import requests
 from flask import Flask, request, jsonify, send_file
 from flask_cors import CORS
-from model import load_model, predict, train
-import sys
-import os
+from dotenv import load_dotenv
 
+# Load .env from model/ or parent folder
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+PARENT_DIR = os.path.dirname(BASE_DIR)
+for env_candidate in [os.path.join(PARENT_DIR, ".env"), os.path.join(BASE_DIR, ".env")]:
+    if os.path.exists(env_candidate):
+        load_dotenv(env_candidate)
+        break
+else:
+    load_dotenv()
+
+# Add BASE_DIR to sys.path so model and gemini_helper can be imported
+if BASE_DIR not in sys.path:
+    sys.path.insert(0, BASE_DIR)
+
+from model import load_model, predict, train
+import gemini_helper
 from rag.vector_db import db
 
 app = Flask(__name__)
 CORS(app)
 
-BASE_DIR     = os.path.dirname(os.path.abspath(__file__))
 MODEL_PATH   = os.path.join(BASE_DIR, "rti_model.pkl")
 DATASET_PATH = os.path.join(BASE_DIR, "dataset.json")
 
 # ── Ollama config ──────────────────────────────────────────────────────────────
 OLLAMA_URL   = os.environ.get("OLLAMA_URL", "http://localhost:11434")
-OLLAMA_MODEL = os.environ.get("OLLAMA_MODEL", "tinyllama")   # lightweight model for faster responses
+OLLAMA_MODEL = os.environ.get("OLLAMA_MODEL", "tinyllama")   # lightweight fallback model
 
 
 # ── Load sklearn model on startup ─────────────────────────────────────────────
@@ -170,13 +197,25 @@ def analyze_with_sklearn(query: str) -> dict:
 
 def smart_analyze(query: str, model: str = None) -> dict:
     """
-    Try Ollama first. Fall back to sklearn model if Ollama fails.
+    Primary: Google Gemini API (fast, highly intelligent).
+    Fallback 1: Ollama local model (if offline/local).
+    Fallback 2: Scikit-learn trained model.
     """
+    # 1. Try Gemini
+    if gemini_helper.gemini_is_available():
+        try:
+            return gemini_helper.analyze_with_gemini(query, model=model)
+        except Exception as e:
+            print(f"[gemini] Analysis error: {e} — falling back to Ollama/sklearn")
+
+    # 2. Try Ollama
     if ollama_is_running():
         try:
             return analyze_with_ollama(query, model)
         except Exception as e:
-            print(f"[ollama] Error: {e} — falling back to sklearn")
+            print(f"[ollama] Analysis error: {e} — falling back to sklearn")
+
+    # 3. Fallback to Sklearn
     return analyze_with_sklearn(query)
 
 def is_rti_query(q):
@@ -203,15 +242,45 @@ def is_smalltalk(q):
 
 @app.route("/health", methods=["GET"])
 def health():
+    gemini_up = gemini_helper.gemini_is_available()
     ollama_up = ollama_is_running()
+    active_provider = "gemini" if gemini_up else ("ollama" if ollama_up else "sklearn")
+    
     return jsonify({
-        "status"       : "ok",
-        "model"        : "RTI Rejection Predictor v2.0 (Ollama)",
-        "ollama"       : "connected" if ollama_up else "offline",
-        "ollama_url"   : OLLAMA_URL,
-        "ollama_model" : OLLAMA_MODEL,
-        "sklearn_model": "loaded"
+        "status"         : "ok",
+        "model"          : "RTI Rejection Predictor v3.0 (Gemini + Local Fallback)",
+        "active_provider": active_provider,
+        "gemini"         : "connected" if gemini_up else "missing_api_key",
+        "gemini_model"   : os.environ.get("GEMINI_MODEL", "gemini-1.5-flash"),
+        "ollama"         : "connected" if ollama_up else "offline",
+        "ollama_url"     : OLLAMA_URL,
+        "ollama_model"   : OLLAMA_MODEL,
+        "sklearn_model"  : "loaded"
     })
+
+
+@app.route("/analyze/gemini", methods=["POST"])
+def analyze_gemini_only():
+    """
+    POST /analyze/gemini
+    Force Gemini analysis only — no fallback.
+    """
+    body = request.get_json(silent=True)
+    if not body or "query" not in body:
+        return jsonify({"error": "Missing 'query' field."}), 400
+
+    query = str(body["query"]).strip()
+    if not query:
+        return jsonify({"error": "Query cannot be empty."}), 400
+
+    if not gemini_helper.gemini_is_available():
+        return jsonify({"error": "Gemini API key is not configured. Set GEMINI_API_KEY in .env"}), 503
+
+    try:
+        result = gemini_helper.analyze_with_gemini(query, body.get("model"))
+        return jsonify(result), 200
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
 
 
 @app.route("/models", methods=["GET"])
@@ -327,19 +396,35 @@ def retrain():
     except Exception as e:
         return jsonify({"error": str(e)}), 500
 
-@app.route("/api/similar_cases", methods=["POST"])
+@app.route("/api/similar_cases", methods=["GET", "POST"])
 def similar_cases():
-    body = request.get_json(silent=True)
-    if not body or "query" not in body:
-        return jsonify({"error": "Missing 'query'"}), 400
-    
-    query = str(body["query"]).strip()
-    if not query:
-        return jsonify({"error": "Query cannot be empty."}), 400
-        
+    query = ""
+    filter_type = None
+    limit = 10
+
+    if request.method == "POST":
+        body = request.get_json(silent=True) or {}
+        query = str(body.get("query", "")).strip()
+        filter_type = body.get("filter") or body.get("decision")
+        limit = int(body.get("limit") or body.get("top_k") or 10)
+    else:
+        query = str(request.args.get("query", "")).strip()
+        filter_type = request.args.get("filter") or request.args.get("decision")
+        limit = int(request.args.get("limit", 10))
+
     try:
-        cases = db.search_cases(query, top_k=5)
-        return jsonify({"cases": cases}), 200
+        total_count = db.collection.count()
+        if not query or query == "*":
+            cases = db.browse_cases(limit=limit, filter_type=filter_type)
+        else:
+            cases = db.search_cases(query, top_k=limit, filter_type=filter_type)
+
+        return jsonify({
+            "cases": cases,
+            "total_cases": total_count,
+            "query": query,
+            "filter": filter_type or "all"
+        }), 200
     except Exception as e:
         return jsonify({"error": str(e)}), 500
 
@@ -368,7 +453,7 @@ def analyze_fast():
         return jsonify({"error": "Query cannot be empty."}), 400
         
     try:
-        # 1. Get ML Prediction (Fast)
+        # 1. Get Prediction (Fast: Sklearn or Gemini if specified)
         result = analyze_with_sklearn(query)
         
         # 2. Get Similar Cases (Fast)
@@ -390,6 +475,15 @@ def generate_draft():
         
     query = str(body["query"]).strip()
     try:
+        # 1. Primary: Google Gemini API (super fast: 1-2s)
+        if gemini_helper.gemini_is_available():
+            try:
+                res = gemini_helper.generate_draft_with_gemini(query)
+                return jsonify(res), 200
+            except Exception as e:
+                print(f"[Gemini Generate Draft Error] {e} — falling back to Ollama")
+
+        # 2. Fallback: Ollama local model
         insights = ""
         improved_draft = ""
         if ollama_is_running():
@@ -397,13 +491,24 @@ def generate_draft():
                 insights = ask_ollama(f"Briefly list 2-3 reasons why this RTI query might be rejected:\n\n{query}")
             except Exception as e:
                 print(f"[Ollama Error Insights] {e}")
-                insights = "AI Insights are currently unavailable due to an Ollama timeout. Your local model may be overloaded."
+                insights = "AI Insights unavailable (local Ollama timeout)."
                 
             try:
                 improved_draft = ask_ollama(f"Rewrite this RTI application to be more specific, professional, and less likely to be rejected. Return only the rewritten text.\n\nOriginal:\n{query}")
             except Exception as e:
                 print(f"[Ollama Error Draft] {e}")
-                improved_draft = "AI Drafting is currently unavailable due to an Ollama timeout. Your local model may be overloaded."
+                improved_draft = "AI Drafting unavailable (local Ollama timeout)."
+        else:
+            insights = "1. AI cloud key not configured and local Ollama is offline.\n2. Add GEMINI_API_KEY to .env for instant AI insights and drafting."
+            improved_draft = (
+                f"To:\nThe Public Information Officer (PIO)\n\n"
+                f"Subject: Request for Information under Section 6(1) of the RTI Act, 2005\n\n"
+                f"Respected Sir/Madam,\n\n"
+                f"I request you to kindly furnish certified copies and information regarding the following matter:\n"
+                f"1. {query}\n\n"
+                f"I am a citizen of India and have attached the required RTI application fee.\n\n"
+                f"Yours faithfully,\n[Applicant Name]"
+            )
             
         return jsonify({
             "insights": insights,
@@ -458,12 +563,18 @@ def chat():
     if q in ["bye", "goodbye"]:
         return jsonify({"reply": "Goodbye 👋"})
 
-    # ── 2. ASK AI ADVISOR ──
+    # ── 2. PRIMARY: GOOGLE GEMINI ──
+    if gemini_helper.gemini_is_available():
+        try:
+            reply = gemini_helper.chat_with_gemini(query, context)
+            return jsonify({"reply": reply})
+        except Exception as e:
+            print(f"[Gemini Chat Error] {e} — falling back to Ollama")
+
+    # ── 3. FALLBACK: OLLAMA ──
     try:
-        if not ollama_is_running():
-            return jsonify({"reply": "I'm sorry, my AI brain (Ollama) is currently offline, so I cannot answer your question right now."})
-            
-        system_prompt = f"""
+        if ollama_is_running():
+            system_prompt = f"""
 You are a helpful and professional assistant assisting Indian citizens with their Right to Information (RTI) queries. 
 You provide guidance on how to better structure applications under the RTI Act, 2005.
 
@@ -473,19 +584,29 @@ Here is the context of the user's current RTI document and our model's analysis:
 Please answer the user's question directly based on this context. Be friendly, clear, and easy-to-understand. 
 Keep your response concise and structured. Use bullet points if necessary.
 """
-        reply = ask_ollama(f"{system_prompt}\n\nUSER QUESTION:\n{query}")
-        return jsonify({"reply": reply})
+            reply = ask_ollama(f"{system_prompt}\n\nUSER QUESTION:\n{query}")
+            return jsonify({"reply": reply})
+        else:
+            return jsonify({
+                "reply": "I'm sorry, the AI service is currently unavailable. Please configure GEMINI_API_KEY in .env or start Ollama locally ('ollama serve')."
+            }), 200
     except Exception as e:
         print(f"[Chat Error] {e}")
-        return jsonify({"reply": "I'm sorry, my AI brain (Ollama) timed out while trying to think of an answer. Your local model may be overloaded."}), 200
+        return jsonify({"reply": "I'm sorry, the AI advisor timed out. Please try again or verify your connection."}), 200
 
 if __name__ == "__main__":
-    print("\n" + "="*55)
-    print("  RTI Expert API — Ollama Edition")
-    print("="*55)
-    print(f"  Ollama : {OLLAMA_URL}  ({'online' if ollama_is_running() else 'OFFLINE — run: ollama serve'})")
-    print(f"  Model  : {OLLAMA_MODEL}")
-    print("  Routes : /health  /analyze  /analyze/batch")
-    print("         : /analyze/ollama  /analyze/sklearn  /models")
-    print("="*55 + "\n")
+    gemini_status = "ONLINE (Ready)" if gemini_helper.gemini_is_available() else "KEY MISSING (Set GEMINI_API_KEY in .env)"
+    ollama_status = "ONLINE" if ollama_is_running() else "OFFLINE"
+    
+    active_engine = "Google Gemini (Cloud)" if gemini_helper.gemini_is_available() else ("Ollama (Local)" if ollama_is_running() else "Scikit-Learn (Offline ML)")
+
+    print("\n" + "="*60)
+    print("   RTI Expert API — Gemini + Local Fallback Edition")
+    print("="*60)
+    print(f"  Google Gemini : {gemini_status}")
+    print(f"  Ollama        : {OLLAMA_URL} ({ollama_status})")
+    print(f"  Active Engine : {active_engine}")
+    print("  Routes        : /health  /analyze  /analyze/gemini  /analyze/ollama")
+    print("                : /api/generate_draft  /chat  /api/similar_cases")
+    print("="*60 + "\n")
     app.run(debug=True, port=5000)
