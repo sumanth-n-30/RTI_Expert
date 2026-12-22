@@ -1,4 +1,30 @@
-<link rel="stylesheet" href="style.css">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Page Title -->
+  <title>RTI Expert — AI-Powered Right to Information Assistance System</title>
+
+  <!-- Meta Description (SEO) -->
+  <meta name="description" content="RTI Expert is an AI-powered intelligent system for drafting, analyzing, and reviewing Right to Information (RTI) applications using OCR, Machine Learning, NLP, and RAG technology." />
+  <meta name="keywords" content="RTI, Right to Information, RTI Expert, RTI Application, AI Legal Assistant, RTI Act 2005, RTI Draft, RTI Advisor" />
+  <meta name="author" content="RTI Expert — EPCET CSE Project (Group 27)" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="RTI Expert — AI-Powered RTI Assistance System" />
+  <meta property="og:description" content="Intelligent RTI application drafting, rejection risk prediction, and legal counsel powered by AI, OCR, and RAG." />
+  <meta property="og:type" content="website" />
+
+  <!-- Favicon (scale icon as SVG data URI) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%232563eb'/><text x='50%25' y='54%25' font-size='18' text-anchor='middle' dominant-baseline='middle' fill='white' font-family='serif'>⚖</text></svg>" />
+
+  <!-- Tabler Icons CDN -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css" />
+
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="style.css" />
 
 <div class="shell" id="app-shell">
   <aside class="sidebar" id="app-sidebar">
@@ -1322,7 +1348,10 @@
            </div>`
         : '';
 
-      const pdfUrl = c.pdf_url || `http://127.0.0.1:5000/api/case_pdf/${encodeURIComponent(c.id)}`;
+      let pdfUrl = c.pdf_url || `/api/case_pdf/${encodeURIComponent(c.id)}`;
+      if (pdfUrl && pdfUrl.startsWith('/')) {
+        pdfUrl = `http://127.0.0.1:5000${pdfUrl}`;
+      }
 
       return `
         <div class="case-card-interactive" id="case-card-${idx}">

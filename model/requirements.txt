@@ -6,3 +6,5 @@ requests
 chromadb
 sentence-transformers
 PyPDF2
+google-genai
+python-dotenv

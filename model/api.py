@@ -428,15 +428,22 @@ def similar_cases():
     except Exception as e:
         return jsonify({"error": str(e)}), 500
 
-@app.route("/api/case_pdf/<case_id>", methods=["GET"])
+@app.route("/api/case_pdf/<path:case_id>", methods=["GET"])
 def get_case_pdf(case_id):
-    """Serve a placeholder PDF for a specific case."""
+    """Serve a PDF for a specific case."""
+    # 1. Check test1.1/raw test/
     RAW_TEST_DIR = os.path.join(os.path.dirname(BASE_DIR), "raw test")
     pdf_path = os.path.join(RAW_TEST_DIR, case_id)
     if os.path.exists(pdf_path):
         return send_file(pdf_path, mimetype="application/pdf")
         
-    # Fallback to dummy
+    # 2. Check raw info to train/rti appeals and replies in pdf/
+    RAW_TRAIN_DIR = os.path.join(os.path.dirname(os.path.dirname(BASE_DIR)), "raw info to train", "rti appeals and replies in pdf")
+    pdf_path_train = os.path.join(RAW_TRAIN_DIR, case_id)
+    if os.path.exists(pdf_path_train):
+        return send_file(pdf_path_train, mimetype="application/pdf")
+
+    # 3. Fallback to dummy
     fallback_path = os.path.join(BASE_DIR, "dummy.pdf")
     if os.path.exists(fallback_path):
         return send_file(fallback_path, mimetype="application/pdf")
